@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;800&family=Courier+Prime:wght@400;700&family=Exo+2:wght@500;800&family=Rajdhani:wght@500;700&family=Work+Sans:wght@400;700;900&family=Sora:wght@400;700&family=DM+Serif+Display&family=DM+Sans:wght@400;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,800&family=Libre+Franklin:wght@400;800;900&family=Black+Ops+One&family=Roboto+Mono:wght@400;600&family=Space+Grotesk:wght@400;700&family=Young+Serif&family=Barlow:wght@400;700&family=Lexend:wght@400;700&family=Alfa+Slab+One&family=Zilla+Slab:wght@400;700&family=Azeret+Mono:wght@400;600&family=Martian+Mono:wght@400;600&family=Fragment+Mono&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Archivo+Black&family=Karla:wght@400;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800&family=Spline+Sans+Mono:wght@400;600&family=Syne:wght@600;800&family=Red+Hat+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&family=Overpass+Mono:wght@400;600&family=Outfit:wght@400;700&family=Inconsolata:wght@400;600&family=Schibsted+Grotesk:wght@400;800&family=Geist+Mono:wght@400;600&family=Sofia+Sans+Condensed:wght@400;800&family=Cousine&family=Michroma&family=Fira+Code:wght@400;600&display=swap">
 <style>/* Layout: one wall of maps — interactive plates in a two-up grid, then a contact-sheet grid of the static maps. */
 :root{--paper:#f1f3f4;--plate:#ffffff;--ink:#151b20;--ink-2:#47525c;--ink-3:#7b8690;--rule:#d7dde2;--land:#e2e6e9;--nodata:#eceff1;--border:#ffffff;
  --accent:#2a6390;--accent-soft:#d6e5f0;--sea:#f7f9fa;--ice:#bfe0f5;--ice-edge:#2b7bb9;--hot:#c0392b;--tip-bg:#151b20;--tip-fg:#f1f3f4;--scrim:rgba(10,14,18,.86);
@@ -564,6 +565,60 @@ details.howto .dek{margin-top:8px!important}
 .lbl-k{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
 .mxcard .axis text{font:10px var(--mono);fill:currentColor;opacity:.8}
 .mxcard .axis line,.mxcard .axis path{stroke:var(--rule)}
+
+/* shared analytical layout */
+.axgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;width:100%}
+@media (max-width:980px){.axgrid{grid-template-columns:minmax(0,1fr)}}
+.axstage{display:grid;gap:10px;min-width:0}
+.axstage canvas,.axstage svg,.axside svg{display:block;width:100%;height:auto;touch-action:none}
+.axside{display:grid;gap:14px;min-width:0;font-size:13.5px;align-content:start}
+.axside .box{border-top:2px solid currentColor;padding-top:8px;display:grid;gap:4px}
+.axside .lt{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.axside .big{font:800 30px/1.05 var(--display);font-variant-numeric:tabular-nums}
+.axside .sub{opacity:.82}
+.axside ol{list-style:none;margin:0;padding:0;display:grid;gap:3px;max-height:250px;overflow:auto}
+.axside li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;cursor:pointer;padding:2px 3px}
+.axside li:hover,.axside li.on{background:color-mix(in srgb,currentColor 12%,transparent)}
+.axside li .n{font-variant-numeric:tabular-nums;opacity:.85}
+.axside li .bar{grid-column:1/-1;height:4px;background:color-mix(in srgb,currentColor 14%,transparent)}
+.axside li .bar b{display:block;height:100%}
+.axbtn{font:inherit;font-size:13px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:5px 12px;cursor:pointer}
+.axyr{font:800 22px var(--display);min-width:4ch}
+.axcard input[type=range]{flex:1 1 160px;min-width:120px;accent-color:var(--accent)}
+.axcard .axis text{font:10px var(--mono);fill:currentColor;opacity:.8}
+.axcard .axis line,.axcard .axis path{stroke:var(--rule)}
+.axcard .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.axcard .chip{font:inherit;font-size:12.5px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:4px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.axcard .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.axcard .chip[aria-pressed="false"]{opacity:.38}
+.axcard .num{font-variant-numeric:tabular-nums}
+/* I · Andes: geological survey sheet */
+.card.an{--plate:#eef0e8;--ink:#3b2f2a;--ink-2:#6b5a50;--rule:#cfd2c4;--land:#e2e3d6;--accent:#8a3b12;--display:"Spectral",serif;--body:"Spectral",serif;--mono:"Overpass Mono",monospace;
+  background:#eef0e8;color:#3b2f2a;font-family:"Spectral",serif;border:0;border-radius:0;border-left:14px solid #3b2f2a;
+  background-image:linear-gradient(#e3e6db 1px,transparent 1px),linear-gradient(90deg,#e3e6db 1px,transparent 1px);background-size:22px 22px}
+.card.an .cap h2{font-weight:700;font-size:clamp(26px,3.2vw,40px)!important}
+.card.an canvas{cursor:crosshair;border:1px solid #3b2f2a;background:#f6f7f1}
+/* II · Reef: sand, aquamarine and coral */
+.card.gb{--plate:#f4fbfa;--ink:#08404a;--ink-2:#3a6c74;--rule:#c7e3e2;--land:#e9dfc8;--accent:#0f9e9a;--display:"Outfit",sans-serif;--body:"Outfit",sans-serif;--mono:"Inconsolata",monospace;
+  background:linear-gradient(180deg,#f4fbfa,#e3f5f3);color:#08404a;font-family:"Outfit",sans-serif;border:0;border-radius:28px}
+.card.gb .cap h2{font-weight:700;font-size:clamp(28px,3.4vw,42px)!important;letter-spacing:-.02em}
+.card.gb canvas{border-radius:18px;background:#bfe6ea;cursor:pointer}
+/* III · Power: grid white, electric yellow, coal black */
+.card.pw{--plate:#ffffff;--ink:#111111;--ink-2:#555;--rule:#e2e2e2;--land:#f1f1ef;--nodata:#f1f1ef;--accent:#e2a400;--border:#ffffff;--display:"Schibsted Grotesk",sans-serif;--body:"Schibsted Grotesk",sans-serif;--mono:"Geist Mono",monospace;
+  background:#ffffff;color:#111;font-family:"Schibsted Grotesk",sans-serif;border:0;border-top:10px solid #ffd21f;border-radius:0}
+.card.pw .cap h2{font-weight:800;font-size:clamp(28px,3.4vw,44px)!important;letter-spacing:-.03em}
+.card.pw .seg{border-color:#111} .card.pw .seg button{color:#111} .card.pw .seg button[aria-pressed="true"]{background:#111;color:#ffd21f}
+/* IV · Tide: tide-table navy and seafoam */
+.card.tf{--plate:#0b2236;--ink:#dff3ee;--ink-2:#9cc3bd;--rule:#1f3c55;--land:#13324b;--accent:#5fe0c4;--border:#0b2236;--display:"Sofia Sans Condensed",sans-serif;--body:"Sofia Sans Condensed",sans-serif;--mono:"Cousine",monospace;
+  background:#0b2236;color:#dff3ee;font-family:"Sofia Sans Condensed",sans-serif;border:0;border-radius:0;
+  background-image:repeating-linear-gradient(0deg,transparent 0 46px,rgba(95,224,196,.05) 46px 47px)}
+.card.tf .cap h2{font-weight:800;font-size:clamp(30px,3.6vw,46px)!important;text-transform:uppercase;letter-spacing:.01em}
+.card.tf .seg{border-color:#5fe0c4} .card.tf .seg button{color:#dff3ee} .card.tf .seg button[aria-pressed="true"]{background:#5fe0c4;color:#0b2236}
+/* V · Orbit: deep space */
+.card.ob{--plate:#05060d;--ink:#e6ecff;--ink-2:#9aa6d0;--rule:#1c2140;--land:#11152a;--accent:#7cf7ff;--border:#05060d;--display:"Michroma",sans-serif;--body:"Fira Code",monospace;--mono:"Fira Code",monospace;
+  background:radial-gradient(1200px 600px at 50% -10%,#131a3d,#05060d 60%);color:#e6ecff;font-family:"Fira Code",monospace;border:1px solid #1c2140;border-radius:6px}
+.card.ob .cap h2{font-weight:400;font-size:clamp(22px,2.8vw,34px)!important;letter-spacing:.02em}
+.card.ob canvas{border:1px solid #1c2140;background:#05060d;cursor:crosshair}
 </style>
 <div class="wrap">
 <header class="mast"><a class="mw-back" href="../projects.html">&larr; Projects</a><h1>The Map Wall</h1></header>
@@ -735,6 +790,46 @@ details.howto .dek{margin-top:8px!important}
     <aside class="mxside" id="mxf-side"></aside>
   </div>
 </article>
+
+<article class="card wide axcard an" id="andes-slab"><header class="cap"><h2>The subducting slab beneath the Andes</h2><span class="where">Chile, Peru, Bolivia, Argentina</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button><span class="s">USGS ComCat, M4+, 1973–2026</span></header>
+  <details class="howto"><summary>How to use this map</summary><p class="dek">Every M4+ earthquake since 1973, coloured by depth. Drag on the map to draw a cross-section line; the panel below projects every quake within the swath onto that line, so you can see the Nazca plate diving under South America. Set the swath width and minimum magnitude, brush the years, and read the Gutenberg–Richter b-value for whatever you select.</p></details>
+  <div class="controls"><span class="lbl-k">Swath</span><input type="range" id="an-w" min="25" max="250" step="5" value="100" aria-label="Swath half-width in km"><span class="num" id="an-wv">±100 km</span>
+    <span class="lbl-k">Min magnitude</span><input type="range" id="an-m" min="40" max="70" step="1" value="40" aria-label="Minimum magnitude"><span class="num" id="an-mv">M 4.0</span></div>
+  <div class="axgrid"><div class="axstage"><canvas id="an-c" width="1100" height="1300" aria-label="Earthquake map; drag to draw a cross-section"></canvas></div>
+    <div class="axside"><svg id="an-x" viewBox="0 0 440 360" role="img" aria-label="Depth cross-section"></svg><svg id="an-t" viewBox="0 0 440 90" role="img" aria-label="Earthquakes per year, brush to select years"></svg><svg id="an-gr" viewBox="0 0 440 210" role="img" aria-label="Gutenberg-Richter frequency magnitude plot"></svg><div id="an-side"></div></div></div>
+</article>
+<article class="card wide axcard gb" id="reef-heat"><header class="cap"><h2>Coral heat stress, 2002–2026</h2><span class="where">Great Barrier Reef, Queensland, Australia</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button><span class="s">NOAA Coral Reef Watch DHW 5 km, GBRMPA reef features</span></header>
+  <details class="howto"><summary>How to use this map</summary><p class="dek">Peak summer heat stress (Degree Heating Weeks) on every reef, year by year. Four DHW means bleaching is likely, eight means widespread bleaching and mortality. Move the bleaching threshold to recount the reef area above it in every year. Brush the latitude profile to isolate the northern, central or southern reef, and click any reef for its 25-year record.</p></details>
+  <div class="controls"><button type="button" class="axbtn" id="gb-play">▶ Play</button><span class="num axyr" id="gb-yr"></span><input type="range" id="gb-t" min="0" max="24" value="22" aria-label="Year">
+    <span class="lbl-k">Threshold</span><input type="range" id="gb-th" min="2" max="12" step="1" value="4" aria-label="DHW threshold"><span class="num" id="gb-thv">4 DHW</span></div>
+  <div class="axgrid"><div class="axstage"><canvas id="gb-c" width="1000" height="1250" aria-label="Reef heat stress map"></canvas><div class="legend" id="gb-lg"></div></div>
+    <div class="axside"><svg id="gb-bars" viewBox="0 0 440 170" role="img" aria-label="Share of reef area above the threshold each year"></svg><svg id="gb-lat" viewBox="0 0 440 300" role="img" aria-label="Heat stress by latitude, brush to select a band"></svg><div id="gb-side"></div></div></div>
+</article>
+<article class="card wide axcard pw" id="power-transition"><header class="cap"><h2>The electricity transition, month by month</h2><span class="where">World, 88 countries</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button><span class="s">Ember monthly electricity data, 2015–2026</span></header>
+  <details class="howto"><summary>How to use this map</summary><p class="dek">Every value is a trailing 12-month total, so seasons do not distort the picture. Pick a source, then either see its share on one date or switch to change and set a starting date with the second slider. Click a country for its full generation mix and the carbon intensity of its power.</p></details>
+  <div class="controls"><div class="seg" role="group" aria-label="Measure" id="pw-m"><button type="button" data-m="Solar" aria-pressed="true">Solar</button><button type="button" data-m="Wind" aria-pressed="false">Wind</button><button type="button" data-m="WS" aria-pressed="false">Wind + solar</button><button type="button" data-m="Coal" aria-pressed="false">Coal</button><button type="button" data-m="Fossil" aria-pressed="false">All fossil</button><button type="button" data-m="CI" aria-pressed="false">gCO₂/kWh</button></div>
+    <div class="seg" role="group" aria-label="Mode" id="pw-mode"><button type="button" data-v="level" aria-pressed="true">Level</button><button type="button" data-v="change" aria-pressed="false">Change</button></div></div>
+  <div class="controls"><span class="lbl-k">End</span><input type="range" id="pw-t" aria-label="End month"><span class="num" id="pw-tv"></span><span class="lbl-k" id="pw-fl">Start</span><input type="range" id="pw-f" aria-label="Start month"><span class="num" id="pw-fv"></span></div>
+  <div class="axgrid"><div class="axstage"><svg id="pw-map" viewBox="0 0 960 470" role="img" aria-label="Electricity source share by country"></svg><div class="legend" id="pw-lg"></div></div>
+    <div class="axside" id="pw-side"></div></div>
+</article>
+<article class="card wide axcard tf" id="tidal-flooding"><header class="cap"><h2>High-tide flooding at US tide gauges</h2><span class="where">US coasts, Hawaii, Pacific and Caribbean islands</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button><span class="s">NOAA CO-OPS high tide flooding, meteorological years 1950–2025</span></header>
+  <details class="howto"><summary>How to use this map</summary><p class="dek">Each circle is a tide gauge, sized by how many days that year the water crossed NOAA's flood threshold. Choose minor, moderate or major flooding, step through the years, or switch to the change between two decades. Click a gauge for its full record, fitted trend and doubling time; filter by coast.</p></details>
+  <div class="controls"><div class="seg" role="group" aria-label="Severity" id="tf-s"><button type="button" data-s="0" aria-pressed="true">Minor</button><button type="button" data-s="1" aria-pressed="false">Moderate</button><button type="button" data-s="2" aria-pressed="false">Major</button></div>
+    <div class="seg" role="group" aria-label="Mode" id="tf-mode"><button type="button" data-v="year" aria-pressed="true">One year</button><button type="button" data-v="dec" aria-pressed="false">2015–24 vs 1995–2004</button></div>
+    <div class="seg" role="group" aria-label="Coast" id="tf-r"><button type="button" data-r="all" aria-pressed="true">All</button><button type="button" data-r="atl" aria-pressed="false">Atlantic</button><button type="button" data-r="gulf" aria-pressed="false">Gulf</button><button type="button" data-r="pac" aria-pressed="false">Pacific</button><button type="button" data-r="isl" aria-pressed="false">Islands</button></div></div>
+  <div class="controls"><button type="button" class="axbtn" id="tf-play">▶ Play</button><span class="num axyr" id="tf-yr"></span><input type="range" id="tf-t" min="1950" max="2025" value="2024" aria-label="Year"></div>
+  <div class="axgrid"><div class="axstage"><svg id="tf-map" viewBox="0 0 975 610" role="img" aria-label="Tide gauge flood days"></svg><div class="legend" id="tf-lg"></div></div>
+    <div class="axside" id="tf-side"></div></div>
+</article>
+<article class="card wide axcard ob" id="orbit-traffic"><header class="cap"><h2>Who is overhead: every active satellite</h2><span class="where">Earth orbit, 16,929 objects</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button><span class="s">CelesTrak active satellite catalogue, propagated with SGP4</span></header>
+  <details class="howto"><summary>How to use this map</summary><p class="dek">Every active satellite's position, computed in your browser from its orbital elements. Drag the time slider or press play to run the clock. Toggle constellations, brush the altitude histogram to pick an orbit band, and click anywhere on Earth to count how many satellites are above the horizon there right now.</p></details>
+  <div class="controls"><button type="button" class="axbtn" id="ob-play">▶ Run clock</button><span class="num" id="ob-tv"></span><input type="range" id="ob-t" min="0" max="1440" value="0" aria-label="Minutes after catalogue epoch"></div>
+  <div class="controls chips" id="ob-g"></div>
+  <div class="axgrid"><div class="axstage"><canvas id="ob-c" width="1600" height="820" aria-label="Satellite positions; click to count satellites overhead"></canvas></div>
+    <div class="axside"><svg id="ob-h" viewBox="0 0 440 170" role="img" aria-label="Altitude histogram, brush to filter"></svg><div id="ob-side"></div></div></div>
+</article>
+
 
 
 
@@ -2456,6 +2551,377 @@ const segBind=(sel,fn)=>{ const b=document.querySelectorAll(sel+' button'); b.fo
   document.getElementById('mxf-clear').addEventListener('click',()=>{ range=null; paint(); draw(); });
   addEventListener('resize',()=>{ handle.style.left=(split*wrap.clientWidth)+'px'; });
   paint(); draw();
+})();
+})();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script>
+(()=>{
+const tipEl=document.getElementById('tip');
+const showT=(e,h)=>{ if(!tipEl) return; tipEl.innerHTML=h; tipEl.style.opacity=1; const w=tipEl.offsetWidth,hh=tipEl.offsetHeight; let x=e.clientX+14,y=e.clientY+14; if(x+w>innerWidth-8)x=e.clientX-w-14; if(y+hh>innerHeight-8)y=e.clientY-hh-14; tipEl.style.left=x+'px'; tipEl.style.top=y+'px'; };
+const hideT=()=>{ if(tipEl) tipEl.style.opacity=0; };
+const fmt=d3.format(','), pct=d3.format('.0%'), f1=d3.format('.1f'), f2=d3.format('.2f');
+const J=u=>fetch(u).then(r=>r.json());
+function fixW(fc){ fc.features.forEach(f=>{ const g=f.geometry; if(!g) return; const ps=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[]; ps.forEach(p=>{ if(d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI) p.forEach(r=>r.reverse()); }); }); return fc; }
+const segBind=(sel,fn)=>{ const b=document.querySelectorAll(sel+' button'); b.forEach(x=>x.addEventListener('click',()=>{ b.forEach(y=>y.setAttribute('aria-pressed',y===x)); fn(x.dataset); })); };
+const toC=(cv,e)=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]; };
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function player(btn,slider,ms,lab){ const b=document.getElementById(btn), s=document.getElementById(slider); let t=null; const L=lab||['▶ Play','❚❚ Pause'];
+  const stop=()=>{ clearInterval(t); t=null; b.textContent=L[0]; };
+  b.addEventListener('click',()=>{ if(t){stop();return;} if(+s.value>=+s.max) s.value=s.min; b.textContent=L[1]; t=setInterval(()=>{ if(+s.value>=+s.max){stop();return;} s.value=+s.value+1; s.dispatchEvent(new Event('input')); }, reduce?Math.max(ms,800):ms); });
+  s.addEventListener('pointerdown',stop); }
+
+/* ================= I. Andes slab ================= */
+(async()=>{
+  const [Q, L, PB] = await Promise.all([J('andes_quakes.json'), J('andes_land.json'), J('andes_plates.json')]); fixW(L);
+  const N=Q.lat.length, cv=document.getElementById('an-c'), ctx=cv.getContext('2d'), CW=cv.width, CH=cv.height;
+  const proj=d3.geoMercator().fitExtent([[10,10],[CW-10,CH-10]],{type:'MultiPoint',coordinates:[[-78,-36],[-60,-8]]}), path=d3.geoPath(proj,ctx);
+  const X=new Float32Array(N), Y=new Float32Array(N); for(let i=0;i<N;i++){ const p=proj([Q.lon[i],Q.lat[i]]); X[i]=p[0]; Y[i]=p[1]; }
+  const dcol=d3.scaleSequential([0,650],t=>d3.interpolateRgb('#f2c14e','#5a1846')(Math.sqrt(t)));
+  let minM=40, half=100, yr=null, line=[[-73.5,-21],[-61.5,-21]];
+  const km=(a,b)=>d3.geoDistance(a,b)*6371;
+  function swath(){ const [A,B]=line, Lkm=km(A,B), az=d3.geoInterpolate(A,B);
+    // project onto great-circle by local equirectangular approximation around A
+    const k=Math.cos((A[1]+B[1])/2*Math.PI/180), ux=(B[0]-A[0])*k, uy=B[1]-A[1], ul=Math.hypot(ux,uy);
+    const out=[]; for(let i=0;i<N;i++){ if(Q.m[i]<minM) continue; if(yr&&(Q.y[i]<yr[0]||Q.y[i]>yr[1])) continue;
+      const vx=(Q.lon[i]-A[0])*k, vy=Q.lat[i]-A[1]; const t=(vx*ux+vy*uy)/ul, dperp=(vx*uy-vy*ux)/ul; const dist=t*111.2, off=dperp*111.2;
+      if(dist>=0&&dist<=Lkm&&Math.abs(off)<=half) out.push(i); } return {idx:out,Lkm}; }
+  function draw(){
+    ctx.clearRect(0,0,CW,CH); ctx.fillStyle='#e9ecf2'; ctx.fillRect(0,0,CW,CH);
+    ctx.fillStyle='#e2e3d6'; ctx.strokeStyle='#8f8a7a'; ctx.lineWidth=1; L.features.forEach(f=>{ ctx.beginPath(); path(f); ctx.fill(); ctx.stroke(); });
+    ctx.strokeStyle='#8a3b12'; ctx.lineWidth=2.5; ctx.setLineDash([10,6]); PB.features.forEach(f=>{ ctx.beginPath(); path(f); ctx.stroke(); }); ctx.setLineDash([]);
+    for(let i=0;i<N;i++){ if(Q.m[i]<minM) continue; if(yr&&(Q.y[i]<yr[0]||Q.y[i]>yr[1])) continue; const r=Math.max(1.2,(Q.m[i]-35)*0.32); ctx.globalAlpha=0.75; ctx.fillStyle=dcol(Q.z[i]); ctx.beginPath(); ctx.arc(X[i],Y[i],r,0,2*Math.PI); ctx.fill(); }
+    ctx.globalAlpha=1;
+    // swath band
+    const [A,B]=line, pa=proj(A), pb=proj(B); const kmpx=d3.geoDistance(proj.invert([0,CH/2]),proj.invert([100,CH/2]))*6371/100, hw=half/kmpx;
+    const ang=Math.atan2(pb[1]-pa[1],pb[0]-pa[0]); const nx=-Math.sin(ang)*hw, ny=Math.cos(ang)*hw;
+    ctx.fillStyle='rgba(59,47,42,.12)'; ctx.beginPath(); ctx.moveTo(pa[0]+nx,pa[1]+ny); ctx.lineTo(pb[0]+nx,pb[1]+ny); ctx.lineTo(pb[0]-nx,pb[1]-ny); ctx.lineTo(pa[0]-nx,pa[1]-ny); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#3b2f2a'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(...pa); ctx.lineTo(...pb); ctx.stroke();
+    [[pa,'A'],[pb,'B']].forEach(([p,t])=>{ ctx.fillStyle='#3b2f2a'; ctx.beginPath(); ctx.arc(p[0],p[1],11,0,2*Math.PI); ctx.fill(); ctx.fillStyle='#eef0e8'; ctx.font='700 14px "Overpass Mono"'; ctx.textAlign='center'; ctx.fillText(t,p[0],p[1]+5); });
+    ctx.font='italic 22px Spectral'; ctx.fillStyle='#3b5a78'; ctx.textAlign='left'; const po=proj([-77.2,-26]); ctx.fillText('Pacific · Nazca plate',po[0],po[1]);
+    section(); panel();
+  }
+  // cross-section
+  const xs=d3.select('#an-x'), XW=440, XH=360;
+  function section(){ xs.selectAll('*').remove(); const {idx,Lkm}=swath(); const [A]=line;
+    const k=Math.cos((line[0][1]+line[1][1])/2*Math.PI/180), ux=(line[1][0]-A[0])*k, uy=line[1][1]-A[1], ul=Math.hypot(ux,uy);
+    const x=d3.scaleLinear().domain([0,Lkm]).range([42,XW-8]), y=d3.scaleLinear().domain([0,700]).range([18,XH-26]);
+    xs.append('g').attr('class','axis').attr('transform',`translate(0,${XH-26})`).call(d3.axisBottom(x).ticks(6).tickFormat(d=>d+' km').tickSize(-(XH-44)));
+    xs.append('g').attr('class','axis').attr('transform','translate(42,0)').call(d3.axisLeft(y).ticks(7).tickFormat(d=>d+' km').tickSize(3));
+    xs.append('text').attr('x',44).attr('y',12).style('font','600 11px "Overpass Mono"').style('fill','currentColor').text(`A → B · ${fmt(idx.length)} quakes within ±${half} km · depth`);
+    const g=xs.append('g'); idx.forEach(i=>{ const vx=(Q.lon[i]-A[0])*k, vy=Q.lat[i]-A[1]; const d=(vx*ux+vy*uy)/ul*111.2;
+      g.append('circle').attr('cx',x(d)).attr('cy',y(Q.z[i])).attr('r',Math.max(1.4,(Q.m[i]-35)*0.28)).style('fill',dcol(Q.z[i])).style('fill-opacity',.7); });
+    xs.append('text').attr('x',XW-10).attr('y',XH-32).attr('text-anchor','end').style('font','italic 12px Spectral').style('fill','currentColor').text('the slab dips east, under the continent'); }
+  // years histogram with brush
+  const ts=d3.select('#an-t'), TW=440, TH=90, yrs=d3.range(1973,2027);
+  function timeline(){ ts.selectAll('*').remove(); const cnt=d3.rollup(d3.range(N).filter(i=>Q.m[i]>=minM),v=>v.length,i=>Math.floor(Q.y[i]));
+    const x=d3.scaleBand().domain(yrs).range([42,TW-8]).padding(.1), y=d3.scaleLinear().domain([0,d3.max(yrs,q=>cnt.get(q)||0)]).range([TH-18,6]);
+    ts.selectAll('rect').data(yrs).join('rect').attr('x',d=>x(d)).attr('width',x.bandwidth()).attr('y',d=>y(cnt.get(d)||0)).attr('height',d=>TH-18-y(cnt.get(d)||0)).style('fill','#8a3b12').style('opacity',d=>!yr||(d>=Math.floor(yr[0])&&d<=yr[1])?1:.25);
+    ts.append('g').attr('class','axis').attr('transform',`translate(0,${TH-18})`).call(d3.axisBottom(x).tickValues([1975,1985,1995,2005,2015,2025]).tickSize(2));
+    const b=d3.brushX().extent([[42,4],[TW-8,TH-18]]).on('end',e=>{ if(!e.sourceEvent) return; if(!e.selection) yr=null; else { const s=yrs.filter(q=>x(q)+x.bandwidth()/2>=e.selection[0]&&x(q)+x.bandwidth()/2<=e.selection[1]); yr=s.length?[s[0],s.at(-1)+0.999]:null; } timeline(); draw(); });
+    const g=ts.append('g').call(b); if(yr) g.call(b.move,[x(Math.floor(yr[0])),x(Math.floor(yr[1]))+x.bandwidth()]); g.select('.selection').style('fill','#8a3b12').style('fill-opacity',.15); }
+  // Gutenberg-Richter
+  const gr=d3.select('#an-gr'), side=d3.select('#an-side');
+  function panel(){ gr.selectAll('*').remove(); side.selectAll('*').remove();
+    const {idx}=swath(); const mags=idx.map(i=>Q.m[i]/10);
+    const Mc=Math.max(4.5,minM/10), sel=mags.filter(m=>m>=Mc-1e-9);
+    const bins=d3.range(4.0,9.05,0.1).map(m=>({m:+m.toFixed(1),n:mags.filter(q=>q>=m-1e-9).length})).filter(d=>d.n>0);
+    const W=440,H=210, x=d3.scaleLinear().domain([4,9]).range([42,W-8]), y=d3.scaleLog().domain([1,Math.max(10,d3.max(bins,d=>d.n))]).range([H-22,8]).nice();
+    gr.append('g').attr('class','axis').attr('transform',`translate(0,${H-22})`).call(d3.axisBottom(x).ticks(5).tickFormat(d=>'M'+d).tickSize(-(H-30)));
+    gr.append('g').attr('class','axis').attr('transform','translate(42,0)').call(d3.axisLeft(y).ticks(4,'~s').tickSize(3));
+    gr.append('g').selectAll('circle').data(bins).join('circle').attr('cx',d=>x(d.m)).attr('cy',d=>y(d.n)).attr('r',2.6).style('fill','#3b2f2a');
+    let b=null; if(sel.length>=30){ const mean=d3.mean(sel); b=Math.LOG10E/(mean-(Mc-0.05)); const a=Math.log10(sel.length)+b*Mc;
+      gr.append('path').attr('d',d3.line()([[x(Mc),y(Math.max(1,10**(a-b*Mc)))],[x(Math.min(9,a/b)),y(1)]])).style('stroke','#8a3b12').style('stroke-width',2).style('stroke-dasharray','5 3').style('fill','none'); }
+    gr.append('text').attr('x',46).attr('y',14).style('font','600 11px "Overpass Mono"').style('fill','currentColor').text('Cumulative count ≥ M (log) · Gutenberg–Richter');
+    const deep=idx.filter(i=>Q.z[i]>=300).length, inter=idx.filter(i=>Q.z[i]>=70&&Q.z[i]<300).length;
+    const c=side.append('div').attr('class','box'); c.append('div').attr('class','lt').text('Selected swath');
+    c.append('div').attr('class','big').text(b? 'b = '+f2(b) : 'b = –');
+    c.append('div').attr('class','sub').text(b? `Aki maximum-likelihood b-value for ${fmt(sel.length)} quakes ≥ M${f1(Mc)}. Near 1 is typical; lower values mean relatively more large quakes.` : 'Too few quakes in the swath for a reliable b-value (need 30).');
+    const d=side.append('div').attr('class','box'); d.append('div').attr('class','lt').text('By depth');
+    d.append('div').html(`Shallow (< 70 km): <b>${fmt(idx.length-deep-inter)}</b> · intermediate (70–300 km): <b>${fmt(inter)}</b> · deep (≥ 300 km): <b>${fmt(deep)}</b>`);
+    const big=idx.filter(i=>Q.m[i]>=70).sort((p,q)=>Q.m[q]-Q.m[p]).slice(0,5);
+    const e=side.append('div').attr('class','box'); e.append('div').attr('class','lt').text('Largest in the swath');
+    e.append('div').html(big.length? big.map(i=>`M${f1(Q.m[i]/10)} · ${Math.floor(Q.y[i])} · ${Q.z[i]} km${Q.place[i]?' · '+Q.place[i]:''}`).join('<br>') : 'No M7+ events with these filters.');
+  }
+  // drag to draw line
+  let drawing=false, raf=null;
+  cv.addEventListener('pointerdown',e=>{ drawing=true; cv.setPointerCapture(e.pointerId); const p=proj.invert(toC(cv,e)); line=[p,p]; });
+  cv.addEventListener('pointermove',e=>{ if(drawing){ line[1]=proj.invert(toC(cv,e)); if(!raf) raf=requestAnimationFrame(()=>{ raf=null; draw(); }); return; }
+    const [x,y]=toC(cv,e); let best=-1,bd=64; for(let i=0;i<N;i++){ if(Q.m[i]<minM) continue; const dd=(X[i]-x)**2+(Y[i]-y)**2; if(dd<bd){bd=dd;best=i;} }
+    if(best<0){hideT();return;} showT(e,`<b>M${f1(Q.m[best]/10)} · ${Q.z[best]} km deep</b>${Math.floor(Q.y[best])}${Q.place[best]?'<br>'+Q.place[best]:''}`); });
+  cv.addEventListener('pointerup',()=>{ drawing=false; if(km(line[0],line[1])<40) line=[[-73.5,-21],[-61.5,-21]]; draw(); });
+  cv.addEventListener('pointerleave',hideT);
+  document.getElementById('an-w').addEventListener('input',e=>{ half=+e.target.value; document.getElementById('an-wv').textContent='±'+half+' km'; draw(); });
+  document.getElementById('an-m').addEventListener('input',e=>{ minM=+e.target.value; document.getElementById('an-mv').textContent='M '+f1(minM/10); timeline(); draw(); });
+  timeline(); draw();
+})();
+
+/* ================= II. Great Barrier Reef heat stress ================= */
+(async()=>{
+  const [M, B, L, raw] = await Promise.all([J('gbr_meta.json'), J('gbr_boundary.json'), J('gbr_land.json'), fetch('gbr_dhw.b64.txt').then(r=>r.text())]); fixW(B); fixW(L);
+  const s=atob(raw.trim()), V=new Uint8Array(s.length); for(let i=0;i<s.length;i++) V[i]=s.charCodeAt(i);
+  const H=M.h, W=M.w, NY=M.years.length, cell=(y,i,j)=>V[y*H*W+i*W+j];
+  const cv=document.getElementById('gb-c'), ctx=cv.getContext('2d'), CW=cv.width, CH=cv.height;
+  const proj=d3.geoMercator().fitExtent([[10,10],[CW-10,CH-10]],{type:'MultiPoint',coordinates:[[142,-25],[154,-9.5]]}), path=d3.geoPath(proj,ctx);
+  const dhwCol=d3.scaleThreshold([1,4,8,12,16],['#bfe6ea','#ffe9a8','#ffb04a','#e2492f','#9c1c3a','#4a0d2a']);
+  let yi=Math.max(0,M.years.indexOf(2024)), th=4, band=null, sel=null;
+  const R=M.reefs; // [lon,lat,name,i,j,km2]
+  const RP=R.map(r=>proj([r[0],r[1]]));
+  const inBand=r=>!band||(r[1]<=band[0]&&r[1]>=band[1]);
+  const reefDhw=(r,y)=>{ const v=cell(y,r[3],r[4]); return v===255?null:v/10; };
+  function statsFor(y){ let a=0,t=0; R.forEach(r=>{ if(!inBand(r)) return; const v=reefDhw(r,y); if(v==null) return; t+=r[5]; if(v>=th) a+=r[5]; }); return t? a/t : 0; }
+  function draw(){
+    ctx.clearRect(0,0,CW,CH); ctx.fillStyle='#bfe6ea'; ctx.fillRect(0,0,CW,CH);
+    // DHW raster
+    const p00=proj([M.lon0-M.dlon/2,M.lat0-M.dlat/2]);
+    for(let i=0;i<H;i++) for(let j=0;j<W;j++){ const v=cell(yi,i,j); if(v===255) continue; const a=proj([M.lon0+(j-0.5)*M.dlon,M.lat0+(i-0.5)*M.dlat]), b=proj([M.lon0+(j+0.5)*M.dlon,M.lat0+(i+0.5)*M.dlat]); ctx.fillStyle=dhwCol(v/10); ctx.globalAlpha=0.32; ctx.fillRect(a[0],a[1],b[0]-a[0]+0.6,b[1]-a[1]+0.6); }
+    ctx.globalAlpha=1; ctx.fillStyle='#e9dfc8'; ctx.strokeStyle='#a99a7a'; ctx.lineWidth=1; L.features.forEach(f=>{ ctx.beginPath(); path(f); ctx.fill(); ctx.stroke(); });
+    ctx.strokeStyle='#08404a'; ctx.lineWidth=1.6; ctx.setLineDash([6,4]); B.features.forEach(f=>{ ctx.beginPath(); path(f); ctx.stroke(); }); ctx.setLineDash([]);
+    if(band){ const a=proj([142,band[0]]), b=proj([154,band[1]]); ctx.fillStyle='rgba(8,64,74,.08)'; ctx.fillRect(0,0,CW,a[1]); ctx.fillRect(0,b[1],CW,CH-b[1]); }
+    R.forEach((r,k)=>{ const v=reefDhw(r,yi); if(v==null) return; const p=RP[k]; ctx.fillStyle=dhwCol(v); ctx.globalAlpha=inBand(r)?1:.25; ctx.beginPath(); ctx.arc(p[0],p[1],Math.max(2.4,Math.sqrt(r[5])*1.3),0,2*Math.PI); ctx.fill(); ctx.lineWidth=0.8; ctx.strokeStyle='rgba(8,64,74,.75)'; ctx.stroke(); });
+    ctx.globalAlpha=1;
+    if(sel!=null){ const p=RP[sel]; ctx.lineWidth=3; ctx.strokeStyle='#08404a'; ctx.beginPath(); ctx.arc(p[0],p[1],10,0,2*Math.PI); ctx.stroke(); }
+    ctx.font='700 40px Outfit'; ctx.fillStyle='#08404a'; ctx.textAlign='left'; ctx.fillText(M.years[yi],CW-150,60);
+    document.getElementById('gb-yr').textContent=M.years[yi];
+    bars(); lat(); panel();
+  }
+  const bs=d3.select('#gb-bars'); function bars(){ bs.selectAll('*').remove(); const W2=440,H2=170, x=d3.scaleBand().domain(M.years).range([36,W2-6]).padding(.14), y=d3.scaleLinear().domain([0,1]).range([H2-20,18]);
+    const v=M.years.map((y,k)=>statsFor(k));
+    bs.append('text').attr('x',38).attr('y',12).style('font','600 11px Inconsolata').style('fill','currentColor').text(`Share of reef area at ≥ ${th} DHW${band?' · selected band':''} · click a bar`);
+    bs.selectAll('rect').data(M.years).join('rect').attr('x',d=>x(d)).attr('width',x.bandwidth()).attr('y',(d,k)=>y(v[k])).attr('height',(d,k)=>H2-20-y(v[k])).style('fill',(d,k)=>k===yi?'#08404a':v[k]>=0.5?'#e2492f':v[k]>=0.2?'#ffb04a':'#7fc9c6').style('cursor','pointer').on('click',(e,d)=>{ yi=M.years.indexOf(d); document.getElementById('gb-t').value=yi; draw(); });
+    bs.append('g').attr('class','axis').attr('transform',`translate(0,${H2-20})`).call(d3.axisBottom(x).tickValues([2002,2006,2010,2014,2018,2022,2026]).tickSize(2));
+    bs.append('g').attr('class','axis').attr('transform','translate(36,0)').call(d3.axisLeft(y).ticks(4).tickFormat(pct).tickSize(-(W2-42))).call(g=>g.select('.domain').remove()); }
+  const ls=d3.select('#gb-lat'); function lat(){ ls.selectAll('*').remove(); const W2=440,H2=300; const bandsL=d3.range(-10,-25,-0.5);
+    const prof=bandsL.map(b=>{ const rs=R.filter(r=>r[1]<=b&&r[1]>b-0.5); const v=rs.map(r=>reefDhw(r,yi)).filter(q=>q!=null); return {b, v: v.length? d3.mean(v):null, n:rs.length}; });
+    const y=d3.scaleLinear().domain([-9.5,-25]).range([16,H2-20]), x=d3.scaleLinear().domain([0,Math.max(12,d3.max(prof,d=>d.v||0))]).range([46,W2-10]);
+    ls.append('text').attr('x',48).attr('y',11).style('font','600 11px Inconsolata').style('fill','currentColor').text('Mean reef DHW by latitude · brush to isolate a band');
+    ls.append('g').attr('class','axis').attr('transform','translate(46,0)').call(d3.axisLeft(y).ticks(8).tickFormat(d=>Math.abs(d)+'°S').tickSize(-(W2-56)));
+    ls.append('g').attr('class','axis').attr('transform',`translate(0,${H2-20})`).call(d3.axisBottom(x).ticks(6).tickFormat(d=>d+' DHW').tickSize(3));
+    [4,8].forEach(t=>ls.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',16).attr('y2',H2-20).style('stroke',t===4?'#ffb04a':'#e2492f').style('stroke-dasharray','4 3'));
+    ls.append('g').selectAll('rect').data(prof.filter(d=>d.v!=null)).join('rect').attr('x',46).attr('y',d=>y(d.b)).attr('height',Math.max(1,y(-10.5)-y(-10))-1).attr('width',d=>x(d.v)-46).style('fill',d=>dhwCol(d.v));
+    const br=d3.brushY().extent([[46,16],[W2-10,H2-20]]).on('end',e=>{ if(!e.sourceEvent) return; band= e.selection? e.selection.map(y.invert) : null; draw(); });
+    const g=ls.append('g').call(br); if(band) g.call(br.move,band.map(y)); g.select('.selection').style('fill','#08404a').style('fill-opacity',.1); }
+  const side=d3.select('#gb-side');
+  function panel(){ side.selectAll('*').remove();
+    const v=statsFor(yi); const c=side.append('div').attr('class','box'); c.append('div').attr('class','lt').text(`${M.years[yi]} · ${band?`${Math.abs(band[0]).toFixed(1)}–${Math.abs(band[1]).toFixed(1)}°S`:'whole reef'}`);
+    c.append('div').attr('class','big').text(pct(v)); c.append('div').attr('class','sub').text(`of reef area reached ≥ ${th} Degree Heating Weeks at the summer peak`);
+    const yrsAbove=M.years.filter((y,k)=>statsFor(k)>=0.5); const d=side.append('div').attr('class','box'); d.append('div').attr('class','lt').text('Years with more than half the reef above threshold');
+    d.append('div').html(yrsAbove.length? `<b>${yrsAbove.join(', ')}</b>` : 'None');
+    const e=side.append('div').attr('class','box'); e.append('div').attr('class','lt').text('Reef');
+    if(sel==null){ e.append('div').attr('class','sub').text('Click a reef on the map for its 25-year record.'); return; }
+    const r=R[sel]; e.append('div').html(`<b>${r[2]||'Unnamed reef'}</b> · ${Math.abs(r[1]).toFixed(2)}°S, ${r[0].toFixed(2)}°E · ${f1(r[5])} km²`);
+    const W2=300,H2=120, sv=e.append('svg').attr('viewBox',`0 0 ${W2} ${H2}`), x=d3.scaleBand().domain(M.years).range([26,W2-4]).padding(.12), vv=M.years.map((y,k)=>reefDhw(r,k)||0), y=d3.scaleLinear().domain([0,Math.max(12,d3.max(vv))]).range([H2-16,4]);
+    sv.selectAll('rect').data(vv).join('rect').attr('x',(d,k)=>x(M.years[k])).attr('width',x.bandwidth()).attr('y',d=>y(d)).attr('height',d=>H2-16-y(d)).style('fill',d=>dhwCol(d));
+    sv.append('g').attr('class','axis').attr('transform',`translate(0,${H2-16})`).call(d3.axisBottom(x).tickValues([2002,2010,2018,2026]).tickSize(2));
+    sv.append('g').attr('class','axis').attr('transform','translate(26,0)').call(d3.axisLeft(y).ticks(3).tickSize(2));
+    const n4=vv.filter(q=>q>=4).length, n8=vv.filter(q=>q>=8).length; e.append('div').attr('class','sub').text(`${n4} summers at ≥ 4 DHW, ${n8} at ≥ 8 DHW since 2002.`); }
+  const lg=d3.select('#gb-lg'); lg.append('span').attr('class','lt').text('Peak DHW'); const rp=lg.append('span').attr('class','ramp');
+  [['0','#bfe6ea'],['1','#ffe9a8'],['4','#ffb04a'],['8','#e2492f'],['12','#9c1c3a'],['16+','#4a0d2a']].forEach(([t,c])=>{ const s=rp.append('span'); s.append('i').style('background',c); s.append('em').style('font-style','normal').text(t); });
+  lg.append('span').attr('class','sw').html('<i style="background:none;border-top:2px dashed #08404a;height:0"></i>Marine Park boundary');
+  cv.addEventListener('click',e=>{ const [x,y]=toC(cv,e); let best=-1,bd=200; RP.forEach((p,k)=>{ const d=(p[0]-x)**2+(p[1]-y)**2; if(d<bd){bd=d;best=k;} }); sel=best<0?null:best; draw(); });
+  cv.addEventListener('pointermove',e=>{ const [x,y]=toC(cv,e); let best=-1,bd=100; RP.forEach((p,k)=>{ const d=(p[0]-x)**2+(p[1]-y)**2; if(d<bd){bd=d;best=k;} }); if(best<0){hideT();return;} const r=R[best], v=reefDhw(r,yi);
+    showT(e,`<b>${r[2]||'Unnamed reef'}</b>${M.years[yi]}: ${v==null?'no data':f1(v)+' DHW'}`); });
+  cv.addEventListener('pointerleave',hideT);
+  document.getElementById('gb-t').addEventListener('input',e=>{ yi=+e.target.value; draw(); });
+  document.getElementById('gb-th').addEventListener('input',e=>{ th=+e.target.value; document.getElementById('gb-thv').textContent=th+' DHW'; draw(); });
+  document.getElementById('gb-t').value=yi; player('gb-play','gb-t',700);
+  draw();
+})();
+
+/* ================= III. Electricity transition ================= */
+(async()=>{
+  const [E, world] = await Promise.all([J('ember.json'), J('world.json')]); fixW(world);
+  const months=E.months, NM=months.length, ts=document.getElementById('pw-t'), fs=document.getElementById('pw-f'); ts.min=11; ts.max=NM-1; ts.value=NM-1; fs.min=11; fs.max=NM-1; fs.value=Math.max(11,NM-1-60);
+  const fossil=['Coal','Gas','Other fossil'];
+  let m='Solar', mode='level', t=NM-1, f=+fs.value, sel='DEU';
+  const sum12=(arr,i)=>{ if(!arr) return null; let s=0,n=0; for(let k=i-11;k<=i;k++){ if(k<0||arr[k]==null) return null; s+=arr[k]; n++; } return s; };
+  function val(iso,i){ const g=E.g[iso]; if(!g) return null; const tot=sum12(g['Total generation'],i); if(!tot) return null;
+    if(m==='CI'){ const c=E.ci[iso]; if(!c) return null; let s=0,w=0; for(let k=i-11;k<=i;k++){ if(c[k]==null||!g['Total generation'][k]) return null; s+=c[k]*g['Total generation'][k]; w+=g['Total generation'][k]; } return s/w; }
+    const parts= m==='WS'?['Wind','Solar'] : m==='Fossil'? fossil : [m];
+    let s=0; for(const p of parts){ const v=sum12(g[p],i); if(v==null) return null; s+=v; } return s/tot; }
+  const proj=d3.geoEqualEarth().fitExtent([[4,4],[956,466]],{type:'Sphere'}), P=d3.geoPath(proj), svg=d3.select('#pw-map');
+  svg.append('path').datum({type:'Sphere'}).attr('d',P).style('fill','#fafafa').style('stroke','#e2e2e2');
+  const c=svg.append('g').selectAll('path').data(world.features).join('path').attr('d',P).style('stroke','#ffffff').style('stroke-width',.5).style('cursor','pointer');
+  const ml={Solar:'Solar share',Wind:'Wind share',WS:'Wind + solar share',Coal:'Coal share',Fossil:'Fossil share',CI:'Carbon intensity'};
+  function scale(){ if(mode==='level'){ if(m==='CI') return d3.scaleThreshold([100,200,350,500,700],['#ffe9a3','#f6c64b','#d39b1c','#8a6a1e','#4a3a16','#111']);
+      const max= m==='Fossil'||m==='Coal'? 1 : m==='WS'? .6 : m==='Wind'? .5 : .3; const ramp=m==='Coal'||m==='Fossil'? ['#f2f2f2','#c9c9c9','#9b9b9b','#6d6d6d','#3c3c3c','#111'] : ['#fff6cc','#ffe37a','#ffd21f','#e2a400','#a87400','#5a3f00'];
+      return d3.scaleQuantize([0,max],ramp); }
+    if(m==='CI') return d3.scaleThreshold([-150,-75,-25,25,75],['#0f7a55','#3fae7f','#a8dcc2','#f1f1ef','#f2a99a','#c0392b']);
+    const good= m!=='Coal'&&m!=='Fossil'; const pal= good? ['#c0392b','#f2a99a','#f1f1ef','#ffe37a','#e2a400','#7a5600'] : ['#0f7a55','#3fae7f','#a8dcc2','#f1f1ef','#9b9b9b','#111'];
+    return d3.scaleThreshold([-0.05,-0.01,0.01,0.05,0.15],pal); }
+  const label=i=>d3.timeFormat('%b %Y')(new Date(months[i]+'-15'));
+  function draw(){
+    const sc=scale();
+    c.style('fill',d=>{ const iso=d.properties.iso, v1=val(iso,t); if(v1==null) return '#f1f1ef'; if(mode==='level') return sc(v1); const v0=val(iso,f); return v0==null?'#f1f1ef':sc(v1-v0); })
+     .style('stroke',d=>d.properties.iso===sel?'#111':'#ffffff').style('stroke-width',d=>d.properties.iso===sel?1.6:.5);
+    document.getElementById('pw-tv').textContent=label(t); document.getElementById('pw-fv').textContent=label(f);
+    document.getElementById('pw-f').style.opacity=mode==='change'?1:.35; document.getElementById('pw-fl').style.opacity=mode==='change'?1:.35;
+    const lg=d3.select('#pw-lg'); lg.selectAll('*').remove(); lg.append('span').attr('class','lt').text(mode==='level'?`${ml[m]}, 12 months to ${label(t)}`:`Change in ${ml[m].toLowerCase()}, ${label(f)} → ${label(t)}`);
+    const rp=lg.append('span').attr('class','ramp'); const rng=sc.range(); const th=sc.thresholds? sc.thresholds() : sc.domain();
+    rng.forEach((col,k)=>{ const s=rp.append('span'); s.append('i').style('background',col).style('border','1px solid #e2e2e2'); const lo= k===0? '<' : ''; let txt;
+      if(m==='CI'&&mode==='level') txt= k===0?'< 100':k===rng.length-1?'700+':String(th[k-1]); else if(m==='CI') txt= k===0?'< −150':k===rng.length-1?'+75':String(th[k-1]); else if(mode==='level'){ const q=sc.invertExtent(col); txt=pct(q[0]); } else txt= k===0?'< −5 pts':k===rng.length-1?'+15 pts':d3.format('+.0f')(th[k-1]*100);
+      s.append('em').style('font-style','normal').text(txt); });
+    panel();
+  }
+  const side=d3.select('#pw-side');
+  function panel(){ side.selectAll('*').remove();
+    const isos=Object.keys(E.g).filter(i=>world.features.some(f=>f.properties.iso===i));
+    const rows=isos.map(i=>{ const v1=val(i,t), v0=val(i,f); return {i,n:E.names[i]||i,v:mode==='level'?v1:(v1!=null&&v0!=null?v1-v0:null)}; }).filter(r=>r.v!=null);
+    const desc= m==='Coal'||m==='Fossil'||m==='CI' ? (mode==='change'? (a,b)=>a.v-b.v : (a,b)=>b.v-a.v) : (a,b)=>b.v-a.v;
+    rows.sort(desc);
+    const fv=v=> m==='CI'? (mode==='change'? d3.format('+,.0f')(v)+' g' : fmt(Math.round(v))+' g') : (mode==='change'? d3.format('+.1f')(v*100)+' pts' : d3.format('.1%')(v));
+    if(sel){ const g=E.g[sel]; const b=side.append('div').attr('class','box'); b.append('div').attr('class','lt').text(E.names[sel]||sel);
+      const v1=val(sel,t); b.append('div').attr('class','big').text(v1==null?'–':fv(mode==='level'?v1:v1-(val(sel,f)||0)));
+      b.append('div').attr('class','sub').text(mode==='level'?`${ml[m].toLowerCase()} over the 12 months to ${label(t)}`:`change from ${label(f)}`);
+      // stacked mix
+      const srcs=['Coal','Gas','Other fossil','Nuclear','Hydro','Bioenergy','Other renewables','Wind','Solar'], colS=['#111','#7a7a7a','#b5b5b5','#7b5ea7','#2a6fb0','#5a8f3a','#8ccf7a','#56b4e9','#ffd21f'];
+      const idx=d3.range(11,NM), data=idx.map(i=>{ const o={i}; let tot=sum12(g['Total generation'],i)||0; srcs.forEach(s2=>{ const v=sum12(g[s2],i); o[s2]= tot&&v!=null? v/tot : 0; }); return o; });
+      const W2=440,H2=190, x=d3.scaleLinear().domain([11,NM-1]).range([34,W2-6]), y=d3.scaleLinear().domain([0,1]).range([H2-20,8]);
+      const sv=b.append('svg').attr('viewBox',`0 0 ${W2} ${H2}`); const st=d3.stack().keys(srcs)(data);
+      sv.selectAll('path').data(st).join('path').attr('d',d3.area().x(d=>x(d.data.i)).y0(d=>y(d[0])).y1(d=>y(d[1]))).style('fill',(d,k)=>colS[k]);
+      sv.append('g').attr('class','axis').attr('transform',`translate(0,${H2-20})`).call(d3.axisBottom(x).tickValues(d3.range(11,NM,24)).tickFormat(i=>months[i].slice(0,4)).tickSize(2));
+      sv.append('g').attr('class','axis').attr('transform','translate(34,0)').call(d3.axisLeft(y).ticks(4).tickFormat(pct).tickSize(2));
+      sv.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',8).attr('y2',H2-20).style('stroke','#e2a400').style('stroke-width',2);
+      b.append('div').attr('class','sub').html(srcs.slice().reverse().map((s2,k)=>`<span style="display:inline-block;width:9px;height:9px;background:${colS[8-k]};margin-right:3px"></span>${s2}`).join(' &nbsp;'));
+      const ci=val.bind(null)(sel,t); }
+    const r=side.append('div').attr('class','box'); r.append('div').attr('class','lt').text(mode==='level'?`Ranked, ${label(t)}`:`Biggest movers, ${label(f)} → ${label(t)}`);
+    const mx=d3.max(rows,q=>Math.abs(q.v))||1;
+    const li=r.append('ol').selectAll('li').data(rows.slice(0,15)).join('li').classed('on',q=>q.i===sel).on('click',(e,q)=>{ sel=q.i; draw(); });
+    li.append('span').text(q=>q.n); li.append('span').attr('class','n').text(q=>fv(q.v)); li.append('span').attr('class','bar').append('b').style('width',q=>Math.abs(q.v)/mx*100+'%').style('background',q=>q.v<0?'#c0392b':'#e2a400');
+  }
+  c.on('pointermove',(e,d)=>{ const iso=d.properties.iso, v=val(iso,t); showT(e,`<b>${d.properties.name}</b>`+(v==null?'No monthly data':`${ml[m]}: ${m==='CI'?fmt(Math.round(v))+' gCO₂/kWh':d3.format('.1%')(v)}`)); }).on('pointerleave',hideT).on('click',(e,d)=>{ if(E.g[d.properties.iso]){ sel=d.properties.iso; draw(); } });
+  segBind('#pw-m',d=>{ m=d.m; draw(); }); segBind('#pw-mode',d=>{ mode=d.v; draw(); });
+  ts.addEventListener('input',()=>{ t=+ts.value; draw(); }); fs.addEventListener('input',()=>{ f=+fs.value; draw(); });
+  draw();
+})();
+
+/* ================= IV. High-tide flooding ================= */
+(async()=>{
+  const [S, L] = await Promise.all([J('htf.json'), J('htf_land.json')]); fixW(L);
+  const proj=d3.geoAlbersUsa().scale(1070).translate([487,305]), P=d3.geoPath(proj), svg=d3.select('#tf-map');
+  svg.append('g').selectAll('path').data(L.features).join('path').attr('d',P).style('fill','#13324b').style('stroke','#2b4c69').style('stroke-width',.6);
+  const st=S.map(s=>({...s,p:proj([s.lon,s.lat])})).filter(s=>s.p);
+  const reg=s=>{ if(['HI','GU','AS','PR','VI','MP'].includes(s.st)||s.lon<-150||s.lat<20) return 'isl'; if(s.lon<-115) return 'pac'; if(s.lat<31&&s.lon<-81&&s.lon>-98) return 'gulf'; if(s.st==='FL'&&s.lon<-81.5) return 'gulf'; return 'atl'; };
+  st.forEach(s=>s.r=reg(s));
+  let sev=0, mode='year', yr=2024, region='all', sel=null;
+  const v=(s,y)=>{ const a=s.y[y]; return a&&a[sev]!=null? a[sev] : null; };
+  const avg=(s,a,b)=>{ const q=d3.range(a,b+1).map(y=>v(s,y)).filter(x=>x!=null); return q.length>=6? d3.mean(q) : null; };
+  const R=d3.scaleSqrt().domain([0,60]).range([0,22]).clamp(false);
+  const g=svg.append('g');
+  const dots=g.selectAll('circle').data(st).join('circle').attr('cx',s=>s.p[0]).attr('cy',s=>s.p[1]).style('cursor','pointer').style('stroke','#0b2236').style('stroke-width',.8);
+  const chg=d3.scaleThreshold([-2,0.5,3,8,15],['#7fb6ff','#3b4f67','#5fe0c4','#f4d35e','#f28c38','#e63946']);
+  function draw(){
+    dots.style('display',s=>region==='all'||s.r===region?null:'none');
+    if(mode==='year') dots.attr('r',s=>{ const q=v(s,yr); return q==null?2:Math.max(2.5,R(q)); }).style('fill',s=>v(s,yr)==null?'#3b4f67':'#5fe0c4').style('fill-opacity',.75);
+    else dots.attr('r',s=>{ const a=avg(s,2015,2024); return a==null?2:Math.max(3,R(a)); }).style('fill',s=>{ const a=avg(s,2015,2024), b=avg(s,1995,2004); return a==null||b==null?'#3b4f67':chg(a-b); }).style('fill-opacity',.85);
+    dots.style('stroke',s=>s===sel?'#ffffff':'#0b2236').style('stroke-width',s=>s===sel?2.5:.8);
+    document.getElementById('tf-yr').textContent=mode==='year'?yr:'Δ';
+    const lg=d3.select('#tf-lg'); lg.selectAll('*').remove();
+    if(mode==='year'){ lg.append('span').attr('class','lt').text(`${['Minor','Moderate','Major'][sev]} flood days, ${yr}`); [5,20,60].forEach(n=>lg.append('span').attr('class','sw').html(`<svg width="${R(n)*2+4}" height="${R(n)*2+4}"><circle cx="${R(n)+2}" cy="${R(n)+2}" r="${R(n)}" fill="none" stroke="#5fe0c4"/></svg>${n} days`)); }
+    else { lg.append('span').attr('class','lt').text('Days per year, 2015–24 average minus 1995–2004'); const rp=lg.append('span').attr('class','ramp'); [['< −2','#7fb6ff'],['~0','#3b4f67'],['+0.5','#5fe0c4'],['+3','#f4d35e'],['+8','#f28c38'],['+15','#e63946']].forEach(([t,c2])=>{ const s=rp.append('span'); s.append('i').style('background',c2); s.append('em').style('font-style','normal').text(t); }); }
+    panel();
+  }
+  const side=d3.select('#tf-side');
+  function fit(s){ // exponential trend on years with data since 1980: log(n+1) ~ a + b*year
+    const pts=d3.range(1980,2026).map(y=>[y,v(s,y)]).filter(d=>d[1]!=null); if(pts.length<15) return null;
+    const xs=pts.map(d=>d[0]), ys=pts.map(d=>Math.log(d[1]+1)), mx=d3.mean(xs), my=d3.mean(ys); const b=d3.sum(xs.map((x,i)=>(x-mx)*(ys[i]-my)))/d3.sum(xs.map(x=>(x-mx)**2)); return {b,a:my-b*mx}; }
+  function panel(){ side.selectAll('*').remove();
+    const vis=st.filter(s=>region==='all'||s.r===region);
+    const tot=d3.sum(vis,s=>mode==='year'?(v(s,yr)||0):(avg(s,2015,2024)||0)), n=vis.filter(s=>mode==='year'?v(s,yr)!=null:avg(s,2015,2024)!=null).length;
+    const b=side.append('div').attr('class','box'); b.append('div').attr('class','lt').text(mode==='year'?`${yr} · ${n} gauges`:`2015–24 vs 1995–2004 · ${n} gauges`);
+    if(mode==='year'){ b.append('div').attr('class','big').text(f1(tot/Math.max(1,n))); b.append('div').attr('class','sub').text(`${['minor','moderate','major'][sev]} flood days per gauge, on average`); }
+    else { const pairs=vis.map(s=>[avg(s,2015,2024),avg(s,1995,2004)]).filter(p=>p[0]!=null&&p[1]!=null); const r=d3.sum(pairs,p=>p[0])/Math.max(1e-9,d3.sum(pairs,p=>p[1]));
+      b.append('div').attr('class','big').text(isFinite(r)?f1(r)+'×':'–'); b.append('div').attr('class','sub').text(`as many ${['minor','moderate','major'][sev]} flood days in 2015–24 as in 1995–2004 (${pairs.length} gauges with both decades)`); }
+    const c=side.append('div').attr('class','box');
+    if(sel){ c.append('div').attr('class','lt').text(sel.n); const yrs=d3.range(1950,2026), vals=yrs.map(y=>v(sel,y));
+      const W2=440,H2=170, x=d3.scaleBand().domain(yrs).range([30,W2-6]).padding(.1), y=d3.scaleLinear().domain([0,Math.max(5,d3.max(vals.filter(q=>q!=null))||5)]).nice().range([H2-20,6]);
+      const sv=c.append('svg').attr('viewBox',`0 0 ${W2} ${H2}`);
+      sv.selectAll('rect').data(yrs).join('rect').attr('x',d=>x(d)).attr('width',x.bandwidth()).attr('y',(d,k)=>vals[k]==null?y(0):y(vals[k])).attr('height',(d,k)=>vals[k]==null?0:H2-20-y(vals[k])).style('fill',(d)=>d===yr?'#ffffff':'#5fe0c4');
+      const F=fit(sel); if(F){ sv.append('path').attr('d',d3.line().x(d=>x(d)+x.bandwidth()/2).y(d=>y(Math.max(0,Math.exp(F.a+F.b*d)-1)))(d3.range(1980,2026))).style('fill','none').style('stroke','#f4d35e').style('stroke-width',2).style('stroke-dasharray','5 3'); }
+      sv.append('g').attr('class','axis').attr('transform',`translate(0,${H2-20})`).call(d3.axisBottom(x).tickValues([1950,1970,1990,2010,2025]).tickSize(2));
+      sv.append('g').attr('class','axis').attr('transform','translate(30,0)').call(d3.axisLeft(y).ticks(4).tickSize(2));
+      c.append('div').attr('class','sub').text(F&&F.b>0.005? `Fitted growth ${d3.format('.1%')(Math.exp(F.b)-1)} a year since 1980: flood days double about every ${Math.round(Math.log(2)/F.b)} years.` : 'No clear exponential growth since 1980 at this severity.'); }
+    else c.append('div').attr('class','sub').text('Click a tide gauge for its full record and trend.');
+    const r=side.append('div').attr('class','box'); r.append('div').attr('class','lt').text(mode==='year'?'Most flood days':'Biggest increases');
+    const rows=vis.map(s=>({s,val: mode==='year'? v(s,yr) : (avg(s,2015,2024)!=null&&avg(s,1995,2004)!=null? avg(s,2015,2024)-avg(s,1995,2004):null)})).filter(q=>q.val!=null).sort((a,b)=>b.val-a.val).slice(0,12);
+    const mx=d3.max(rows,q=>Math.abs(q.val))||1;
+    const li=r.append('ol').selectAll('li').data(rows).join('li').classed('on',q=>q.s===sel).on('click',(e,q)=>{ sel=q.s; draw(); });
+    li.append('span').text(q=>q.s.n); li.append('span').attr('class','n').text(q=> mode==='year'? q.val+' d' : d3.format('+.1f')(q.val)+' d'); li.append('span').attr('class','bar').append('b').style('width',q=>Math.abs(q.val)/mx*100+'%').style('background','#5fe0c4');
+  }
+  dots.on('pointermove',(e,s)=>{ showT(e,`<b>${s.n}</b>${mode==='year'?`${yr}: ${v(s,yr)??'–'} ${['minor','moderate','major'][sev]} flood days`:`2015–24: ${f1(avg(s,2015,2024)??NaN)} d/yr · 1995–2004: ${f1(avg(s,1995,2004)??NaN)} d/yr`}`); }).on('pointerleave',hideT).on('click',(e,s)=>{ sel=s; draw(); });
+  segBind('#tf-s',d=>{ sev=+d.s; draw(); }); segBind('#tf-mode',d=>{ mode=d.v; draw(); }); segBind('#tf-r',d=>{ region=d.r; draw(); });
+  document.getElementById('tf-t').addEventListener('input',e=>{ yr=+e.target.value; if(mode!=='year'){ mode='year'; document.querySelectorAll('#tf-mode button').forEach((b,k)=>b.setAttribute('aria-pressed',k===0)); } draw(); });
+  player('tf-play','tf-t',260);
+  sel=st.find(s=>/Charleston/i.test(s.n))||null; draw();
+})();
+
+/* ================= V. Orbital traffic ================= */
+(async()=>{
+  if(!window.satellite){ document.getElementById('ob-side').textContent='Orbit library failed to load.'; return; }
+  const [O, world] = await Promise.all([J('sats.json'), J('world.json')]); fixW(world);
+  const sat=window.satellite, epoch=new Date(O.epoch+'Z');
+  const recs=O.sats.map(s=>({n:s[0],g:s[1],rec:sat.twoline2satrec(s[2],s[3]),alt:s[4],inc:s[5]}));
+  const groups=['Starlink','OneWeb','Kuiper','Qianfan','GPS','Galileo','GLONASS','BeiDou','Iridium','Planet','Stations','Other'];
+  const gc={Starlink:'#7cf7ff',OneWeb:'#ff7ad9',Kuiper:'#ffb347',Qianfan:'#ff5d5d',GPS:'#9dff7a',Galileo:'#c79bff',GLONASS:'#ffe066',BeiDou:'#ff9e5e',Iridium:'#5da8ff',Planet:'#7affc2',Stations:'#ffffff',Other:'#8a93b8'};
+  recs.forEach(r=>{ if(!gc[r.g]) r.g='Other'; });
+  const on=new Set(groups); let altR=null, minutes=0, obs=null, picked=null;
+  const counts=d3.rollup(recs,v=>v.length,r=>r.g);
+  d3.select('#ob-g').selectAll('button').data(groups.filter(g=>counts.get(g))).join('button').attr('type','button').attr('class','chip').attr('aria-pressed',true)
+    .html(g=>`<i style="background:${gc[g]}"></i>${g} ${fmt(counts.get(g))}`).on('click',function(e,g){ on.has(g)?on.delete(g):on.add(g); d3.select(this).attr('aria-pressed',on.has(g)); draw(); });
+  const cv=document.getElementById('ob-c'), ctx=cv.getContext('2d'), CW=cv.width, CH=cv.height;
+  const proj=d3.geoEquirectangular().fitExtent([[0,0],[CW,CH]],{type:'Sphere'}), path=d3.geoPath(proj,ctx);
+  const base=document.createElement('canvas'); base.width=CW; base.height=CH; const bx=base.getContext('2d'); const bpath=d3.geoPath(proj,bx);
+  bx.fillStyle='#05060d'; bx.fillRect(0,0,CW,CH); bx.strokeStyle='rgba(124,247,255,.07)'; bx.lineWidth=1; bx.beginPath(); bpath(d3.geoGraticule().step([30,30])()); bx.stroke();
+  bx.fillStyle='#11152a'; bx.strokeStyle='#232a52'; world.features.forEach(f=>{ bx.beginPath(); bpath(f); bx.fill(); bx.stroke(); });
+  let pos=[];
+  function propagate(){ const t=new Date(epoch.getTime()+minutes*60000), gmst=sat.gstime(t); pos=recs.map(r=>{ try{ const pv=sat.propagate(r.rec,t); if(!pv.position) return null; const gd=sat.eciToGeodetic(pv.position,gmst); return {lon:sat.degreesLong(gd.longitude),lat:sat.degreesLat(gd.latitude),h:gd.height,ecf:sat.eciToEcf(pv.position,gmst)}; }catch(e){ return null; } }); return t; }
+  const vis=(r,p)=>p&&on.has(r.g)&&(!altR||(p.h>=altR[0]&&p.h<=altR[1]));
+  function overhead(){ if(!obs) return null; const o={longitude:obs[0]*Math.PI/180,latitude:obs[1]*Math.PI/180,height:0}; const out=[];
+    recs.forEach((r,k)=>{ const p=pos[k]; if(!vis(r,p)) return; const la=sat.ecfToLookAngles(o,p.ecf); if(la.elevation*180/Math.PI>=25) out.push([k,la.elevation*180/Math.PI]); }); return out; }
+  function draw(){
+    const t=propagate(); ctx.drawImage(base,0,0);
+    const ov=overhead(); const ovs=new Set(ov?ov.map(q=>q[0]):[]);
+    recs.forEach((r,k)=>{ const p=pos[k]; if(!vis(r,p)) return; const xy=proj([p.lon,p.lat]); ctx.fillStyle=gc[r.g]; ctx.globalAlpha= r.g==='Other'?.7:.9; const s=ovs.has(k)?7:(p.h>15000?5.5:3.6); ctx.fillRect(xy[0]-s/2,xy[1]-s/2,s,s); });
+    ctx.globalAlpha=1;
+    if(picked!=null){ // ground track for one orbit
+      const r=recs[picked], pts=[]; for(let m2=-50;m2<=50;m2+=1){ const tt=new Date(t.getTime()+m2*60000); try{ const pv=sat.propagate(r.rec,tt); const gd=sat.eciToGeodetic(pv.position,sat.gstime(tt)); pts.push([sat.degreesLong(gd.longitude),sat.degreesLat(gd.latitude)]); }catch(e){} }
+      ctx.strokeStyle='#ffffff'; ctx.lineWidth=2.5; ctx.beginPath(); path({type:'LineString',coordinates:pts}); ctx.stroke(); const p=pos[picked]; if(p){ const xy=proj([p.lon,p.lat]); ctx.beginPath(); ctx.arc(xy[0],xy[1],7,0,2*Math.PI); ctx.stroke(); } }
+    if(obs){ const xy=proj(obs); ctx.strokeStyle='#ffffff'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(xy[0],xy[1],10,0,2*Math.PI); ctx.stroke(); ctx.beginPath(); ctx.moveTo(xy[0]-16,xy[1]); ctx.lineTo(xy[0]+16,xy[1]); ctx.moveTo(xy[0],xy[1]-16); ctx.lineTo(xy[0],xy[1]+16); ctx.stroke(); }
+    document.getElementById('ob-tv').textContent=d3.utcFormat('%d %b %Y %H:%M UTC')(t);
+    hist(); panel(ov);
+  }
+  const hs=d3.select('#ob-h'); function hist(){ hs.selectAll('*').remove(); const W2=440,H2=170; const x=d3.scaleLog().domain([150,45000]).range([36,W2-8]).clamp(true);
+    const bins=d3.bin().domain(x.domain()).thresholds(d3.range(0,48).map(k=>150*Math.pow(45000/150,k/48)))(recs.filter(r=>on.has(r.g)).map(r=>Math.max(150,r.alt)));
+    const y=d3.scaleSqrt().domain([0,d3.max(bins,b=>b.length)||1]).range([H2-22,14]);
+    hs.append('text').attr('x',38).attr('y',10).style('font','600 11px "Fira Code"').style('fill','currentColor').text('Satellites by altitude (km, log) · brush to filter');
+    hs.selectAll('rect').data(bins).join('rect').attr('x',b=>x(b.x0)).attr('width',b=>Math.max(1,x(b.x1)-x(b.x0)-1)).attr('y',b=>y(b.length)).attr('height',b=>H2-22-y(b.length)).style('fill',b=>b.x0<2000?'#7cf7ff':b.x0<30000?'#c79bff':'#ffe066').style('opacity',b=>!altR||(b.x1>=altR[0]&&b.x0<=altR[1])?1:.25);
+    hs.append('g').attr('class','axis').attr('transform',`translate(0,${H2-22})`).call(d3.axisBottom(x).tickValues([200,500,1000,2000,5000,20000,36000]).tickFormat(d3.format('~s')).tickSize(2));
+    [['LEO',600],['MEO',20000],['GEO',35786]].forEach(([t,a])=>hs.append('text').attr('x',x(a)).attr('y',H2-26-2).attr('text-anchor','middle').style('font','10px "Fira Code"').style('fill','currentColor').style('opacity',.7).text(t));
+    const b=d3.brushX().extent([[36,12],[W2-8,H2-22]]).on('end',e=>{ if(!e.sourceEvent) return; altR=e.selection? e.selection.map(x.invert) : null; draw(); });
+    const g=hs.append('g').call(b); if(altR) g.call(b.move,altR.map(x)); g.select('.selection').style('fill','#7cf7ff').style('fill-opacity',.12); }
+  const side=d3.select('#ob-side');
+  function panel(ov){ side.selectAll('*').remove();
+    const shown=recs.filter((r,k)=>vis(r,pos[k])).length;
+    const a=side.append('div').attr('class','box'); a.append('div').attr('class','lt').text('Shown'); a.append('div').attr('class','big').text(fmt(shown)); a.append('div').attr('class','sub').text(`of ${fmt(recs.length)} active satellites · Starlink alone is ${pct((counts.get('Starlink')||0)/recs.length)} of everything in orbit`);
+    const b=side.append('div').attr('class','box'); b.append('div').attr('class','lt').text('Above the horizon (≥ 25° elevation)');
+    if(!ov){ b.append('div').attr('class','sub').text('Click anywhere on the map to count the satellites overhead at that spot.'); }
+    else { b.append('div').attr('class','big').text(fmt(ov.length)); const by=d3.rollups(ov,v=>v.length,q=>recs[q[0]].g).sort((p,q)=>q[1]-p[1]);
+      b.append('div').attr('class','sub').html(`at ${obs[1].toFixed(1)}°, ${obs[0].toFixed(1)}° · `+by.map(([g,n])=>`<span style="color:${gc[g]}">■</span> ${g} ${n}`).join(' · '));
+      const li=b.append('ol').selectAll('li').data(ov.sort((p,q)=>q[1]-p[1]).slice(0,10)).join('li').on('click',(e,q)=>{ picked=q[0]; draw(); });
+      li.append('span').text(q=>recs[q[0]].n); li.append('span').attr('class','n').text(q=>`${Math.round(q[1])}° · ${fmt(recs[q[0]].alt)} km`); }
+    if(picked!=null){ const r=recs[picked]; const c=side.append('div').attr('class','box'); c.append('div').attr('class','lt').text('Selected'); c.append('div').html(`<b>${r.n}</b> · ${r.g}<br>${fmt(r.alt)} km · inclination ${r.inc}° · ground track ±50 min drawn`); }
+  }
+  cv.addEventListener('click',e=>{ const [x,y]=toC(cv,e); obs=proj.invert([x,y]); draw(); });
+  cv.addEventListener('pointermove',e=>{ const [x,y]=toC(cv,e); let best=-1,bd=36; pos.forEach((p,k)=>{ if(!vis(recs[k],p)) return; const xy=proj([p.lon,p.lat]); const d=(xy[0]-x)**2+(xy[1]-y)**2; if(d<bd){bd=d;best=k;} });
+    if(best<0){hideT();return;} const r=recs[best]; showT(e,`<b>${r.n}</b>${r.g} · ${fmt(Math.round(pos[best].h))} km`); });
+  cv.addEventListener('dblclick',e=>{ const [x,y]=toC(cv,e); let best=-1,bd=64; pos.forEach((p,k)=>{ if(!vis(recs[k],p)) return; const xy=proj([p.lon,p.lat]); const d=(xy[0]-x)**2+(xy[1]-y)**2; if(d<bd){bd=d;best=k;} }); picked=best<0?null:best; draw(); });
+  cv.addEventListener('pointerleave',hideT);
+  const sl=document.getElementById('ob-t'); sl.addEventListener('input',()=>{ minutes=+sl.value; draw(); });
+  let timer=null; document.getElementById('ob-play').addEventListener('click',function(){ if(timer){ clearInterval(timer); timer=null; this.textContent='▶ Run clock'; return; } this.textContent='❚❚ Pause';
+    timer=setInterval(()=>{ minutes=(minutes+2)%1441; sl.value=minutes; draw(); }, reduce?1000:180); });
+  obs=[-77.04,38.9]; picked=recs.findIndex(r=>/^ISS/.test(r.n)); if(picked<0) picked=null; draw();
 })();
 })();
 </script>
