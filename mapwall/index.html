@@ -3078,7 +3078,7 @@ const plural=w=>{ w=w.startsWith('NUTS')? w : w.toLowerCase(); return w.endsWith
     if(pick&&!DAT.p[pick]) pick=null; buildScale(); drawMap(); }
   async function loadCountry(id){ C=I.find(c=>c.id===id); sel.value=id; pick=null;
     GEO=geoCache[id]||(geoCache[id]=fixW(await J(`cropx/geo/${id}.json`)));
-    P=d3.geoPath(id==='EU'? d3.geoConicEqualArea().parallels([43,62]).rotate([-12,0]).fitExtent([[8,8],[W-8,H-8]],GEO) : d3.geoMercator().fitExtent([[8,8],[W-8,H-8]],GEO));
+    P=d3.geoPath(id==='US'? d3.geoAlbersUsa().fitExtent([[8,8],[W-8,H-8]],GEO) : id==='EU'? d3.geoConicEqualArea().parallels([43,62]).rotate([-12,0]).fitExtent([[8,8],[W-8,H-8]],GEO) : d3.geoMercator().fitExtent([[8,8],[W-8,H-8]],GEO));
     gUnits.selectAll('path').data(GEO.features,f=>f.properties.id).join('path').attr('d',P).style('stroke','#fbf8f1').style('stroke-width',id==='BR'?.15:.6).style('cursor','pointer')
       .on('pointermove',(e,f)=>{ const v=val(f.properties.id,yi), v0=val(f.properties.id,fi); showT(e,`<b>${f.properties.n}</b>${f.properties.p&&f.properties.p!==f.properties.n?f.properties.p+'<br>':''}${DAT.years[yi]}: ${fv(v)}${mode==='chg'&&v0?`<br>${DAT.years[fi]}: ${fv(v0)} (${d3.format('+.0%')((v||0)/v0-1)})`:''}`); })
       .on('pointerleave',hideT).on('click',(e,f)=>{ pick= pick===f.properties.id? null : f.properties.id; drawMap(); });
