@@ -696,7 +696,7 @@ details.howto .dek{margin-top:8px!important}
 #areach h2{font:800 clamp(28px,4.4vw,56px)/1 "Sofia Sans Condensed",sans-serif;margin:6px 0;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
 #areach .where{font:500 12px "Red Hat Mono",monospace;color:var(--mute)}
 #areach .dek{font:15.5px/1.55 "Sofia Sans Condensed",sans-serif;margin:0;max-width:76ch;color:#c3cfe0;font-size:17px}
-#areach svg#ar-map{width:100%;height:auto;max-height:86vh;margin:0 auto}
+#areach svg#rc-map{width:100%;height:auto;max-height:86vh;margin:0 auto}
 #areach .btn,#areach .seg button,#areach .chips button{font:500 12.5px "Red Hat Mono",monospace;background:transparent;color:var(--txt);border:1px solid #3a4a66;padding:5px 10px;border-radius:2px;cursor:pointer}
 #areach .seg{display:inline-flex} #areach .seg button+button{border-left:0}
 #areach .seg button[aria-pressed="true"],#areach .chips button[aria-pressed="true"]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
@@ -879,11 +879,11 @@ details.howto .dek{margin-top:8px!important}
 <article class="card satcard" id="arctic-reach"><section class="band" id="areach"><div class="in">
   <div class="titlerow"><h2>Who can reach the Arctic Ocean</h2><span class="where">Arctic, north of 54°N</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button></div>
   <details class="howto"><summary>How to use this map</summary><p class="dek">Russian and NATO military sites around the Arctic, laid over the maritime zones each state claims. Set a reach distance to see how much of the sea north of the Arctic Circle lies within it from each side, and how much of every country's zone the other side can reach. Filter by base type, switch between range rings and the coverage grid, and click a base to see its own ring and nearest rival.</p></details>
-  <div class="ctl"><label class="k" for="ar-r">Reach</label><input type="range" id="ar-r" min="250" max="3000" step="50" value="1000" aria-label="Reach distance in kilometres"><span class="date num" id="ar-rv">1,000 km</span></div>
-  <div class="ctl"><div class="seg" role="group" aria-label="Map view" id="ar-view"><button type="button" data-v="rings" aria-pressed="true">Range rings</button><button type="button" data-v="grid" aria-pressed="false">Coverage grid</button></div><div class="chips" id="ar-types"></div></div>
+  <div class="ctl"><label class="k" for="rc-r">Reach</label><input type="range" id="rc-r" min="250" max="3000" step="50" value="1000" aria-label="Reach distance in kilometres"><span class="date num" id="rc-rv">1,000 km</span></div>
+  <div class="ctl"><div class="seg" role="group" aria-label="Map view" id="rc-view"><button type="button" data-v="rings" aria-pressed="true">Range rings</button><button type="button" data-v="grid" aria-pressed="false">Coverage grid</button></div><div class="chips" id="rc-types"></div></div>
   <div class="g2">
-    <div class="stage"><svg id="ar-map" viewBox="0 0 720 720" role="img" aria-label="Polar map of Arctic military sites and maritime zones"></svg></div>
-    <div class="panel" id="ar-side"></div>
+    <div class="stage"><svg id="rc-map" viewBox="0 0 720 720" role="img" aria-label="Polar map of Arctic military sites and maritime zones"></svg></div>
+    <div class="panel" id="rc-side"></div>
   </div>
   <p class="src">Maritime zones and boundaries: Flanders Marine Institute, Maritime Boundaries Geodatabase v12 (CC BY 4.0). Sites: open sources, positions checked against OpenStreetMap. Coverage is the share of sea north of 66.56°N, sampled on a 40 km equal-area grid, that lies within the reach distance in a straight line. It is a measure of geography, not of what any aircraft or missile can actually do.</p>
 </div></section></article>
@@ -1027,7 +1027,7 @@ details.howto .dek{margin-top:8px!important}
   <div class="controls chips" id="cx-crops"></div>
   <div class="controls"><button type="button" class="cxbtn" id="cx-play">▶ Play</button><span class="num cxyr" id="cx-yr"></span><input type="range" id="cx-t" aria-label="Year"><span class="lbl-k" id="cx-fl">from</span><input type="range" id="cx-f" aria-label="Start year for change"><span class="num" id="cx-fv"></span></div>
   <div class="cxgrid"><div class="cxstage"><svg id="cx-map" viewBox="0 0 900 640" role="img" aria-label="Crop production by subnational region"></svg><div class="legend" id="cx-lg"></div></div>
-    <aside class="cxside" id="cx-side"></aside></div>
+    <aside class="cxside" id="cxe-side"></aside></div>
 </article>
 
 <article class="card wide fieldcard s11" id="brazil-crops"><header class="cap"><h2>Crop production by municipality</h2><span class="where">Brazil</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button><span class="s">IBGE PAM, t/km² by municipality</span></header>
@@ -3114,7 +3114,7 @@ const plural=w=>{ w=w.startsWith('NUTS')? w : w.toLowerCase(); return w.endsWith
       [['< −50%','#8a2b1c'],['−20%','#c96a4a'],['−5%','#efc3ad'],['±5%','#efe9da'],['+20%','#b9d9a4'],['+50%','#5e9e4c'],['> +50%','#1f4d2b']].forEach(([t,c])=>{ const s=rp.append('span'); s.append('i').style('background',c); s.append('em').style('font-style','normal').text(t); }); }
     panel();
   }
-  const side=d3.select('#cx-side');
+  const side=d3.select('#cxe-side');
   function panel(){ side.selectAll('*').remove();
     const t=tot(yi), ids=Object.keys(DAT.p);
     const b=side.append('div').attr('class','box'); b.append('div').attr('class','lt').text(`${C.name} · ${crop.name} · ${DAT.years[yi]}`);
@@ -3325,7 +3325,7 @@ function satViewer(o){
   const shape={air:d3.symbolTriangle,naval:d3.symbolSquare,radar:d3.symbolDiamond,army:d3.symbolCircle};
   let R=1000, view='rings', types=new Set(Object.keys(TYPES)), pick=null;
   const proj=d3.geoAzimuthalEqualArea().rotate([-40,-90]).clipAngle(36).fitExtent([[6,6],[714,714]],{type:'Sphere'}), P=d3.geoPath(proj);
-  const svg=d3.select('#ar-map');
+  const svg=d3.select('#rc-map');
   svg.append('path').datum({type:'Sphere'}).attr('d',P).attr('fill','#0f1a2c');
   svg.append('g').selectAll('path').data(A.eez).join('path').attr('d',P).attr('fill',f=>f.properties.t==='200NM'?eezCol[f.properties.g]:'#3b2f12').attr('stroke','none')
     .on('pointermove',(e,f)=>showTip(e,`<b>${f.properties.n}</b>${f.properties.t==='200NM'?'':f.properties.t}`)).on('pointerleave',hideTip);
@@ -3343,7 +3343,7 @@ function satViewer(o){
   const nearest=(p,bl)=>d3.min(bl,b=>km(p,[b.lon,b.lat]));
   function coverage(){ const S=shown(), ru=S.filter(b=>b.b==='RU'), na=S.filter(b=>b.b==='NATO');
     return A.grid.map(g=>{ const p=[g[0],g[1]]; const r=ru.length&&nearest(p,ru)<=R, n=na.length&&nearest(p,na)<=R; return r&&n?3:r?1:n?2:0; }); }
-  function draw(){ const S=shown(), cov=coverage(); d3.select('#ar-rv').text(fmt(R)+' km');
+  function draw(){ const S=shown(), cov=coverage(); d3.select('#rc-rv').text(fmt(R)+' km');
     ['RU','NATO'].forEach(k=>gRing[k].selectAll('path').data(view==='rings'?S.filter(b=>b.b===k):[]).join('path').attr('d',b=>P(d3.geoCircle().center([b.lon,b.lat]).radius(R/6371*180/Math.PI)())).attr('fill',col[k]));
     gGrid.selectAll('circle').data(view==='grid'?A.grid.map((g,k)=>k):[]).join('circle').attr('cx',k=>gridXY[k][0]).attr('cy',k=>gridXY[k][1]).attr('r',2.6).attr('fill',k=>[none,col.RU,col.NATO,both][cov[k]]).attr('opacity',k=>cov[k]?.85:.6);
     gPick.selectAll('path').data(pick?[pick]:[]).join('path').attr('d',b=>P(d3.geoCircle().center([b.lon,b.lat]).radius(R/6371*180/Math.PI)())).attr('fill','none').attr('stroke','#fff').attr('stroke-width',2).attr('stroke-dasharray','6 4');
@@ -3353,7 +3353,7 @@ function satViewer(o){
       .attr('d',b=>d3.symbol(shape[b.t],b===pick?150:70)()).attr('transform',b=>`translate(${proj([b.lon,b.lat])})`)
       .attr('fill',b=>col[b.b]).attr('stroke',b=>b===pick?'#fff':'#0b1220').attr('stroke-width',b=>b===pick?2:1).attr('opacity',b=>types.has(b.t)?1:.18).style('pointer-events',b=>types.has(b.t)?'auto':'none');
     panel(cov); }
-  const side=d3.select('#ar-side');
+  const side=d3.select('#rc-side');
   function panel(cov){ side.selectAll('*').remove(); const N=cov.length, c=[0,0,0,0]; cov.forEach(v=>c[v]++);
     const a=side.append('div').attr('class','card'); a.append('h3').text(`Arctic sea within ${fmt(R)} km`);
     a.append('div').attr('class','big num').html(`<span style="color:${col.RU}">${pct((c[1]+c[3])/N)}</span> <span style="font-size:18px;color:#8797b0">vs</span> <span style="color:${col.NATO}">${pct((c[2]+c[3])/N)}</span>`);
@@ -3374,10 +3374,10 @@ function satViewer(o){
       const tt=p.append('table'); [['Nearest rival site',`${rivals[0].b.n}, ${fmt(Math.round(rivals[0].d))} km`],['Rival sites within reach',`${rivals.filter(r=>r.d<=R).length} of ${rivals.length}`],['North Pole',fmt(Math.round(km([pick.lon,pick.lat],[0,90])))+' km']]
         .forEach(([k,v])=>{ const r=tt.append('tr'); r.append('td').text(k); r.append('td').attr('class','n').text(v); }); }
   }
-  const tb=d3.select('#ar-types').selectAll('button').data(Object.keys(TYPES)).join('button').attr('type','button').attr('aria-pressed',true).text(k=>TYPES[k])
+  const tb=d3.select('#rc-types').selectAll('button').data(Object.keys(TYPES)).join('button').attr('type','button').attr('aria-pressed',true).text(k=>TYPES[k])
     .on('click',function(e,k){ types.has(k)?types.delete(k):types.add(k); d3.select(this).attr('aria-pressed',types.has(k)); if(pick&&!types.has(pick.t)) pick=null; draw(); });
-  document.getElementById('ar-r').addEventListener('input',e=>{ R=+e.target.value; draw(); });
-  document.querySelectorAll('#ar-view button').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('#ar-view button').forEach(x=>x.setAttribute('aria-pressed',x===b)); view=b.dataset.v; draw(); }));
+  document.getElementById('rc-r').addEventListener('input',e=>{ R=+e.target.value; draw(); });
+  document.querySelectorAll('#rc-view button').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('#rc-view button').forEach(x=>x.setAttribute('aria-pressed',x===b)); view=b.dataset.v; draw(); }));
   draw();
 })();
 })();
