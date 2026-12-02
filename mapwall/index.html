@@ -654,6 +654,62 @@ details.howto .dek{margin-top:8px!important}
 .cxcard .axis text{font:10px "Sometype Mono",monospace;fill:#54684f}
 .cxcard .axis line,.cxcard .axis path{stroke:#e2dccb}
 .cxcard .num{font-variant-numeric:tabular-nums}
+
+/* Arctic: Nagurskoye — polar white and signal red */
+#nagur{--ice:#eef3f6;--slate:#1a2630;--red:#d8262f;--mid:#5d7080;background:var(--ice);color:var(--slate)}
+#nagur h2{font:800 clamp(28px,4.4vw,56px)/.98 "Schibsted Grotesk",sans-serif;margin:6px 0;letter-spacing:-.02em;text-wrap:balance}
+#nagur .where{font:500 12px "Geist Mono",monospace;color:var(--red);letter-spacing:.04em;text-transform:uppercase}
+#nagur .dek{font:15.5px/1.55 "Schibsted Grotesk",sans-serif;margin:0;max-width:74ch}
+#nagur canvas{cursor:crosshair;box-shadow:0 0 0 1px #b9c6cf}
+#nagur .btn{font:500 12.5px "Geist Mono",monospace;background:#fff;color:var(--slate);border:1px solid var(--slate);padding:5px 10px;border-radius:2px}
+#nagur .btn[aria-pressed="true"]{background:var(--slate);color:#fff}
+#nagur select{font:500 13px "Geist Mono",monospace;background:#fff;color:var(--slate);border:1px solid var(--slate);padding:4px 6px}
+#nagur input[type=range]{accent-color:var(--red)}
+#nagur .date{font:800 22px "Schibsted Grotesk";min-width:15ch}
+#nagur label.k{font:500 11px "Geist Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+#nagur .card{border-top:3px solid var(--slate);padding-top:8px;font:14px/1.45 "Schibsted Grotesk"}
+#nagur .card h3{font:600 11px "Geist Mono";letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:var(--mid)}
+#nagur .big{font:800 36px "Schibsted Grotesk";line-height:1;color:var(--red)}
+#nagur .axis text{font:10px "Geist Mono";fill:var(--mid)} #nagur .axis line,#nagur .axis path{stroke:#c9d3da}
+#nagur table{width:100%;border-collapse:collapse;font:13px "Geist Mono"} #nagur td{padding:2px 0;border-bottom:1px solid #d5dde3} #nagur td:last-child{text-align:right}
+
+/* Arctic: Mary River — iron ore rust on tundra dark */
+#maryr{--bg:#1b1512;--rust:#c8582a;--ore:#e48a4c;--sand:#e9dccb;--moss:#8c9a6a;background:var(--bg);color:var(--sand)}
+#maryr h2{font:800 clamp(28px,4.4vw,56px)/1 Epilogue,sans-serif;margin:6px 0;letter-spacing:-.025em;text-wrap:balance}
+#maryr .where{font:500 12px "Spline Sans Mono",monospace;color:var(--ore)}
+#maryr .dek{font:15.5px/1.55 Epilogue,sans-serif;margin:0;max-width:74ch;color:#d8cbb9}
+#maryr canvas{cursor:crosshair;box-shadow:0 0 0 1px #4b3a30}
+#maryr .btn{font:500 12.5px "Spline Sans Mono",monospace;background:transparent;color:var(--sand);border:1px solid var(--ore);padding:5px 10px;border-radius:999px}
+#maryr .btn[aria-pressed="true"]{background:var(--ore);color:var(--bg)}
+#maryr select{font:500 13px "Spline Sans Mono";background:var(--bg);color:var(--sand);border:1px solid var(--ore);padding:4px 6px}
+#maryr input[type=range]{accent-color:var(--ore)}
+#maryr .date{font:800 24px Epilogue;color:var(--ore);min-width:12ch}
+#maryr label.k{font:500 12px "Spline Sans Mono";color:#b9a58f}
+#maryr .card{border-left:3px solid var(--rust);padding:4px 0 4px 12px;font:14px/1.45 Epilogue}
+#maryr .card h3{font:600 11px "Spline Sans Mono";letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:var(--ore)}
+#maryr .big{font:800 36px Epilogue;line-height:1;color:var(--sand)}
+#maryr .axis text{font:10px "Spline Sans Mono";fill:#b9a58f} #maryr .axis line,#maryr .axis path{stroke:#4b3a30}
+#maryr ol{margin:4px 0 0;padding-left:18px;font:13px "Spline Sans Mono"} #maryr ol button{font:inherit;background:none;border:0;color:var(--ore);padding:0 0 0 6px;cursor:pointer}
+
+/* Arctic: reach — night-ops briefing */
+#areach{--bg:#0b1220;--panel:#111b2e;--txt:#dde6f3;--mute:#8797b0;--ru:#ef4b4b;--na:#4c9bff;--both:#b36bff;background:var(--bg);color:var(--txt)}
+#areach h2{font:800 clamp(28px,4.4vw,56px)/1 "Sofia Sans Condensed",sans-serif;margin:6px 0;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+#areach .where{font:500 12px "Red Hat Mono",monospace;color:var(--mute)}
+#areach .dek{font:15.5px/1.55 "Sofia Sans Condensed",sans-serif;margin:0;max-width:76ch;color:#c3cfe0;font-size:17px}
+#areach svg#ar-map{width:100%;height:auto;max-height:86vh;margin:0 auto}
+#areach .btn,#areach .seg button,#areach .chips button{font:500 12.5px "Red Hat Mono",monospace;background:transparent;color:var(--txt);border:1px solid #3a4a66;padding:5px 10px;border-radius:2px;cursor:pointer}
+#areach .seg{display:inline-flex} #areach .seg button+button{border-left:0}
+#areach .seg button[aria-pressed="true"],#areach .chips button[aria-pressed="true"]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+#areach input[type=range]{accent-color:var(--txt)}
+#areach .date{font:800 26px "Sofia Sans Condensed";min-width:7ch}
+#areach label.k{font:500 11px "Red Hat Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#areach .card{background:var(--panel);border:1px solid #1e2b44;padding:10px 12px;font:14px/1.45 "Sofia Sans Condensed";font-size:15px}
+#areach .card h3{font:600 11px "Red Hat Mono";letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;color:var(--mute)}
+#areach .big{font:800 34px "Sofia Sans Condensed";line-height:1}
+#areach table{width:100%;border-collapse:collapse;font:12.5px "Red Hat Mono"} #areach td{padding:3px 0;border-bottom:1px solid #1e2b44} #areach td.n{text-align:right;font-variant-numeric:tabular-nums}
+#areach .bar{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:6px 0} #areach .bar i{display:block}
+#areach .key{display:flex;flex-wrap:wrap;gap:4px 12px;font:12px "Red Hat Mono";color:var(--mute)} #areach .key b{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+#areach .base{cursor:pointer} #areach .base:focus{outline:none} #areach .base:focus-visible{stroke:#fff;stroke-width:2}
 </style>
 <div class="wrap">
 <header class="mast"><a class="mw-back" href="../projects.html">&larr; Projects</a><h1>The Map Wall</h1></header>
@@ -798,6 +854,40 @@ details.howto .dek{margin-top:8px!important}
   </div>
   <p class="src">Deforestation: INPE PRODES Legal Amazon yearly deforestation polygons (TerraBrasilis WFS), window 66.6–65.6°W, 9.9–9.2°S. Imagery: Sentinel-2 L2A dry-season (July–mid-September) mosaics; the scanner shows the most recent image at or before the selected year (2018 for earlier years).</p>
 </div></section></article>
+<article class="card satcard" id="nagurskoye-airbase"><section class="band" id="nagur"><div class="in">
+  <div class="titlerow"><h2>Russia's northernmost airbase</h2><span class="where">Nagurskoye, Alexandra Land, Franz Josef Land, Russia</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button></div>
+  <details class="howto"><summary>How to use this map</summary><p class="dek">Six summers of Sentinel-2 imagery at 80.8°N, 2018–2025. Move through the years, or turn on Compare and drag the white divider to set one year against another. Drag anywhere else on the image to measure a distance; the runway is a good place to start.</p></details>
+  <div class="ctl"><button class="btn" type="button" id="ng-play">▶ Play</button><span class="date num" id="ng-d"></span><input type="range" id="ng-t" min="0" max="5" value="5" aria-label="Image date"></div>
+  <div class="ctl"><button class="btn" type="button" id="ng-cmp" aria-pressed="false">Compare</button><label class="k" for="ng-b">against</label><select id="ng-b"></select><button class="btn" type="button" id="ng-ann" aria-pressed="true">Labels</button><button class="btn" type="button" id="ng-clr">Clear ruler</button></div>
+  <div class="g2">
+    <div class="stage"><canvas id="ng-c" width="1282" height="813" aria-label="Nagurskoye airbase satellite imagery with ruler and compare divider"></canvas></div>
+    <div class="panel" id="ng-side"></div>
+  </div>
+  <p class="src">Imagery: Copernicus Sentinel-2 L2A (Element 84 Earth Search), 10 m true colour, clearest July–September scene per year; 2018 is a median of five cloud-masked scenes. Runway lengths are measured along the runway centre line on each image and are accurate to about ±30 m.</p>
+</div></section></article>
+<article class="card satcard" id="mary-river-mine"><section class="band" id="maryr"><div class="in">
+  <div class="titlerow"><h2>Mining a mountain on Baffin Island</h2><span class="where">Mary River iron mine, Qikiqtaaluk, Nunavut, Canada</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button></div>
+  <details class="howto"><summary>How to use this map</summary><p class="dek">Nine summers of Sentinel-2 imagery over Deposit No. 1, 2017–2026. Click around the edge of the pit or a waste-rock dump to trace it, and click the first point again to close the shape. Each trace is filed under its year, so trace the same feature in two or three years and the chart shows how fast it grew. Compare sets two years side by side.</p></details>
+  <div class="ctl"><button class="btn" type="button" id="mr-play">▶ Play</button><span class="date num" id="mr-d"></span><input type="range" id="mr-t" min="0" max="8" value="8" aria-label="Image date"></div>
+  <div class="ctl"><button class="btn" type="button" id="mr-cmp" aria-pressed="false">Compare</button><label class="k" for="mr-b">against</label><select id="mr-b"></select><button class="btn" type="button" id="mr-undo">Undo point</button><button class="btn" type="button" id="mr-clr">Clear traces</button></div>
+  <div class="g2">
+    <div class="stage"><canvas id="mr-c" width="1165" height="747" aria-label="Mary River mine satellite imagery with area tracing"></canvas></div>
+    <div class="panel" id="mr-side"></div>
+  </div>
+  <p class="src">Imagery: Copernicus Sentinel-2 L2A (Element 84 Earth Search), 10 m true colour, clearest July–August scene per year; 2021 is left out because every summer scene was cloudy. Areas are computed from your traces on the 10 m grid (UTM zone 17N).</p>
+</div></section></article>
+<article class="card satcard" id="arctic-reach"><section class="band" id="areach"><div class="in">
+  <div class="titlerow"><h2>Who can reach the Arctic Ocean</h2><span class="where">Arctic, north of 54°N</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button></div>
+  <details class="howto"><summary>How to use this map</summary><p class="dek">Russian and NATO military sites around the Arctic, laid over the maritime zones each state claims. Set a reach distance to see how much of the sea north of the Arctic Circle lies within it from each side, and how much of every country's zone the other side can reach. Filter by base type, switch between range rings and the coverage grid, and click a base to see its own ring and nearest rival.</p></details>
+  <div class="ctl"><label class="k" for="ar-r">Reach</label><input type="range" id="ar-r" min="250" max="3000" step="50" value="1000" aria-label="Reach distance in kilometres"><span class="date num" id="ar-rv">1,000 km</span></div>
+  <div class="ctl"><div class="seg" role="group" aria-label="Map view" id="ar-view"><button type="button" data-v="rings" aria-pressed="true">Range rings</button><button type="button" data-v="grid" aria-pressed="false">Coverage grid</button></div><div class="chips" id="ar-types"></div></div>
+  <div class="g2">
+    <div class="stage"><svg id="ar-map" viewBox="0 0 720 720" role="img" aria-label="Polar map of Arctic military sites and maritime zones"></svg></div>
+    <div class="panel" id="ar-side"></div>
+  </div>
+  <p class="src">Maritime zones and boundaries: Flanders Marine Institute, Maritime Boundaries Geodatabase v12 (CC BY 4.0). Sites: open sources, positions checked against OpenStreetMap. Coverage is the share of sea north of 66.56°N, sampled on a 40 km equal-area grid, that lies within the reach distance in a straight line. It is a measure of geography, not of what any aircraft or missile can actually do.</p>
+</div></section></article>
+
 
 <article class="card wide mxcard mxd" id="mexico-drought"><header class="cap"><h2>Drought across Mexico, 2003–2026</h2><span class="where">Mexico</span><button type="button" class="maplink" aria-label="Copy link to this map">Copy link</button><span class="s">CONAGUA Monitor de Sequía, INEGI Census 2020</span></header>
   <details class="howto"><summary>How to use this map</summary><p class="dek">The chart under the map shows how many people lived in each drought category, every two weeks since 2003. Click it to see the map on one date, or drag across it to pick a period: the map then shows how much of that period each municipality spent in drought. Change the threshold, and click any municipality for its full record.</p></details>
@@ -3092,6 +3182,203 @@ const plural=w=>{ w=w.startsWith('NUTS')? w : w.toLowerCase(); return w.endsWith
   let timer=null; document.getElementById('cx-play').addEventListener('click',function(){ if(timer){ clearInterval(timer); timer=null; this.textContent='▶ Play'; return; } if(yi>=DAT.years.length-1) yi=0; this.textContent='❚❚ Pause';
     timer=setInterval(()=>{ if(yi>=DAT.years.length-1){ clearInterval(timer); timer=null; document.getElementById('cx-play').textContent='▶ Play'; return; } yi++; ts.value=yi; drawMap(); }, reduce?900:450); });
   await loadCountry('BR'); const soy=C.crops.find(c=>c.slug==='soybeans'); if(soy) await loadCrop(soy);
+})();
+})();
+</script>
+
+<script>
+/* ================= ARCTIC SECURITY: Nagurskoye, Mary River, reach ================= */
+(()=>{
+const J=u=>fetch(u).then(r=>{ if(!r.ok) throw new Error(u); return r.json(); });
+const loadImg=src=>new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=src; });
+const toC=(cv,e)=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]; };
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=d3.format(','), f1=d3.format('.1f'), f2=d3.format('.2f'), pct=d3.format('.0%');
+const tipEl=document.getElementById('tip');
+const showTip=(e,h)=>{ if(!tipEl) return; tipEl.innerHTML=h; tipEl.style.opacity=1; const w=tipEl.offsetWidth,hh=tipEl.offsetHeight; let x=e.clientX+14,y=e.clientY+14; if(x+w>innerWidth-8)x=e.clientX-w-14; if(y+hh>innerHeight-8)y=e.clientY-hh-14; tipEl.style.left=x+'px'; tipEl.style.top=y+'px'; };
+const hideTip=()=>{ if(tipEl) tipEl.style.opacity=0; };
+const km=(a,b)=>d3.geoDistance(a,b)*6371;
+const dlabel=d=>d.length===4?`Summer ${d} (composite)`:new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function player(btn,slider,ms){ let t=null; const b=document.querySelector(btn), s=document.querySelector(slider);
+  const stop=()=>{ clearInterval(t); t=null; b.textContent='▶ Play'; };
+  b.addEventListener('click',()=>{ if(t){stop();return;} if(+s.value>=+s.max) s.value=s.min; b.textContent='❚❚ Pause'; s.dispatchEvent(new Event('input'));
+    t=setInterval(()=>{ if(+s.value>=+s.max){stop();return;} s.value=+s.value+1; s.dispatchEvent(new Event('input')); }, reduce?Math.max(ms,1200):ms); });
+  s.addEventListener('pointerdown',stop); return stop; }
+// shared satellite viewer: time slider, compare divider, pointer routing
+function satViewer(o){
+  const cv=document.getElementById(o.canvas), ctx=cv.getContext('2d'); cv.width=o.W; cv.height=o.H;
+  const st={i:o.dates.length-1, cmp:false, j:0, sx:.5};
+  const sel=document.getElementById(o.sel); o.dates.forEach((d,k)=>{ const op=document.createElement('option'); op.value=k; op.textContent=dlabel(d); sel.appendChild(op); }); sel.value=0;
+  const handleR=()=>22*cv.width/cv.getBoundingClientRect().width;
+  function base(){ ctx.drawImage(o.imgs[st.i],0,0,cv.width,cv.height);
+    if(st.cmp){ const X=st.sx*cv.width; ctx.save(); ctx.beginPath(); ctx.rect(X,0,cv.width-X,cv.height); ctx.clip(); ctx.drawImage(o.imgs[st.j],0,0,cv.width,cv.height); ctx.restore();
+      ctx.fillStyle='#fff'; ctx.fillRect(X-2,0,4,cv.height); ctx.beginPath(); ctx.arc(X,cv.height/2,16,0,2*Math.PI); ctx.fill();
+      ctx.fillStyle='#111'; ctx.font='bold 18px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('⇔',X,cv.height/2+1);
+      ctx.font='600 20px system-ui'; ctx.textBaseline='top'; [[o.dates[st.i],X-12,'right'],[o.dates[st.j],X+12,'left']].forEach(([d,x,a])=>{ ctx.textAlign=a; const t=d.slice(0,4); const w=ctx.measureText(t).width+16; ctx.fillStyle='rgba(0,0,0,.65)'; ctx.fillRect(a==='right'?x-w:x,12,w,30); ctx.fillStyle='#fff'; ctx.fillText(t,a==='right'?x-8:x+8,17); });
+      ctx.textAlign='left'; ctx.textBaseline='alphabetic'; } }
+  function scalebar(color){ const L=1000/o.px; ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(14,cv.height-46,L+20,34); ctx.fillStyle=color||'#fff'; ctx.fillRect(24,cv.height-24,L,5); ctx.font='16px system-ui'; ctx.fillText('1 km',24,cv.height-30); }
+  let divDrag=false;
+  cv.addEventListener('pointerdown',e=>{ const [x,y]=toC(cv,e); if(st.cmp && Math.abs(x-st.sx*cv.width)<handleR()){ divDrag=true; cv.setPointerCapture(e.pointerId); return; } o.down&&o.down(x,y,e); });
+  cv.addEventListener('pointermove',e=>{ const [x,y]=toC(cv,e); if(divDrag){ st.sx=Math.max(.02,Math.min(.98,x/cv.width)); o.draw(); return; }
+    cv.style.cursor=st.cmp&&Math.abs(x-st.sx*cv.width)<handleR()?'ew-resize':'crosshair'; o.move&&o.move(x,y,e); });
+  cv.addEventListener('pointerup',e=>{ if(divDrag){ divDrag=false; return; } const [x,y]=toC(cv,e); o.up&&o.up(x,y,e); });
+  cv.addEventListener('pointerleave',hideTip);
+  const sl=document.getElementById(o.slider); sl.max=o.dates.length-1; sl.value=st.i;
+  sl.addEventListener('input',()=>{ st.i=+sl.value; document.getElementById(o.dateEl).textContent=dlabel(o.dates[st.i]); o.draw(); });
+  document.getElementById(o.dateEl).textContent=dlabel(o.dates[st.i]);
+  sel.addEventListener('change',()=>{ st.j=+sel.value; if(!st.cmp){ st.cmp=true; d3.select('#'+o.cmpBtn).attr('aria-pressed',true); } o.draw(); });
+  d3.select('#'+o.cmpBtn).on('click',function(){ st.cmp=!st.cmp; d3.select(this).attr('aria-pressed',st.cmp); o.draw(); });
+  player('#'+o.play,'#'+o.slider,1100);
+  return {cv,ctx,st,base,scalebar};
+}
+
+/* ---------- Nagurskoye ---------- */
+(async()=>{
+  const M=await J('nag_meta.json'); const imgs=await Promise.all(M.dates.map(d=>loadImg(`img/nag_${d}.jpg`)));
+  const HERE=[47.566,80.797];
+  const FEAT=[{x:690,y:461,n:'“Arctic Trefoil” base complex'},{x:508,y:252,n:'North apron'},{x:543,y:350,n:'Mid-field apron'},{x:585,y:590,n:'South end of runway'}];
+  let ann=true, ruler=null, drawing=false;
+  const V=satViewer({canvas:'ng-c',W:M.W,H:M.H,px:10,dates:M.dates,imgs,sel:'ng-b',slider:'ng-t',dateEl:'ng-d',cmpBtn:'ng-cmp',play:'ng-play',draw:()=>draw(),
+    down:(x,y,e)=>{ drawing=true; V.cv.setPointerCapture(e.pointerId); ruler=[[x,y],[x,y]]; },
+    move:(x,y)=>{ if(drawing){ ruler[1]=[x,y]; requestAnimationFrame(draw); } },
+    up:()=>{ if(drawing){ drawing=false; if(ruler&&Math.hypot(ruler[1][0]-ruler[0][0],ruler[1][1]-ruler[0][1])<6) ruler=null; draw(); } }});
+  const {ctx,cv,st}=V;
+  function draw(){ V.base();
+    if(ann){ ctx.font='600 19px "Schibsted Grotesk",system-ui'; FEAT.forEach(f=>{ ctx.strokeStyle='#d8262f'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(f.x,f.y,14,0,2*Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(f.x+14,f.y); ctx.lineTo(f.x+40,f.y); ctx.stroke(); const w=ctx.measureText(f.n).width; ctx.fillStyle='rgba(255,255,255,.88)'; ctx.fillRect(f.x+40,f.y-14,w+12,26); ctx.fillStyle='#1a2630'; ctx.fillText(f.n,f.x+46,f.y+6); }); }
+    if(ruler){ const [a,b]=ruler, L=Math.hypot(b[0]-a[0],b[1]-a[1])*10; ctx.strokeStyle='#fff'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); ctx.strokeStyle='#d8262f'; ctx.lineWidth=3; ctx.stroke();
+      [a,b].forEach(p=>{ ctx.fillStyle='#d8262f'; ctx.beginPath(); ctx.arc(p[0],p[1],6,0,2*Math.PI); ctx.fill(); });
+      const t=L>=1000?`${f2(L/1000)} km`:`${fmt(Math.round(L))} m`; ctx.font='700 24px "Geist Mono",monospace'; const w=ctx.measureText(t).width; const tx=Math.min(b[0]+16,cv.width-w-24), ty=b[1]+(b[1]>a[1]?44:-16); ctx.fillStyle='#d8262f'; ctx.fillRect(tx,ty-26,w+16,34); ctx.fillStyle='#fff'; ctx.fillText(t,tx+8,ty); }
+    V.scalebar(); panel(); }
+  const side=d3.select('#ng-side');
+  const rw=M.dates.map(d=>({d,y:d.slice(0,4),v:M.rw[d.slice(0,4)]}));
+  const DIST=[['North Pole',[0,90]],['Longyearbyen, Svalbard',[15.63,78.22]],['Severomorsk (Northern Fleet)',[33.43,69.07]],['Pituffik Space Base, Greenland',[-68.72,76.53]],['CFS Alert, Canada',[-62.29,82.52]]];
+  function panel(){ side.selectAll('*').remove(); const cur=rw[st.i];
+    const a=side.append('div').attr('class','card'); a.append('h3').text('Concrete runway, '+cur.y);
+    a.append('div').attr('class','big num').text(cur.v?`${f2(cur.v)} km`:'none'); a.append('div').text(cur.v?'measured along the centre line on this image':'only a faint unpaved strip shows in 2018');
+    const W=300,H=150, svg=a.append('svg').attr('viewBox',`0 0 ${W} ${H}`).style('margin-top','8px');
+    const x=d3.scaleBand().domain(rw.map(r=>r.y)).range([30,W-4]).padding(.2), y=d3.scaleLinear().domain([0,4]).range([H-20,8]);
+    svg.append('g').attr('class','axis').attr('transform','translate(30,0)').call(d3.axisLeft(y).ticks(4).tickFormat(d=>d+' km').tickSize(-(W-34))).call(g=>g.select('.domain').remove()).selectAll('text').attr('x',-3);
+    svg.selectAll('rect.b').data(rw).join('rect').attr('class','b').attr('x',r=>x(r.y)).attr('width',x.bandwidth()).attr('y',r=>y(r.v||0)).attr('height',r=>H-20-y(r.v||0)).attr('fill',(r,k)=>k===st.i?'#d8262f':'#8a9aa6');
+    svg.selectAll('text.z').data(rw.filter(r=>!r.v)).join('text').attr('class','z').attr('x',r=>x(r.y)+x.bandwidth()/2).attr('y',H-24).attr('text-anchor','middle').style('font','10px "Geist Mono"').style('fill','#5d7080').text('0');
+    svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-20})`).call(d3.axisBottom(x).tickSize(0)).call(g=>g.select('.domain').remove());
+    const r=side.append('div').attr('class','card'); r.append('h3').text('Your ruler');
+    if(ruler){ const L=Math.hypot(ruler[1][0]-ruler[0][0],ruler[1][1]-ruler[0][1])*10; r.append('div').attr('class','big num').style('font-size','28px').text(L>=1000?`${f2(L/1000)} km`:`${fmt(Math.round(L))} m`); }
+    else r.append('div').text('Drag across the image to measure. Try the runway in 2019, then in 2020.');
+    const d=side.append('div').attr('class','card'); d.append('h3').text('Distance from the base'); const t=d.append('table');
+    DIST.forEach(([n,p])=>{ const tr=t.append('tr'); tr.append('td').text(n); tr.append('td').attr('class','num').text(fmt(Math.round(km(HERE,p)/10)*10)+' km'); });
+  }
+  d3.select('#ng-ann').on('click',function(){ ann=!ann; d3.select(this).attr('aria-pressed',ann); draw(); });
+  d3.select('#ng-clr').on('click',()=>{ ruler=null; draw(); });
+  draw();
+})();
+
+/* ---------- Mary River ---------- */
+(async()=>{
+  const M=await J('mary_meta.json'); const imgs=await Promise.all(M.dates.map(d=>loadImg(`img/mary_${d}.jpg`)));
+  let pts=[], traces=[], hover=null;
+  const area=p=>{ let s=0; for(let k=0;k<p.length;k++){ const a=p[k],b=p[(k+1)%p.length]; s+=a[0]*b[1]-b[0]*a[1]; } return Math.abs(s)/2*100/1e6; };
+  const perim=p=>d3.sum(p,(a,k)=>{ const b=p[(k+1)%p.length]; return Math.hypot(b[0]-a[0],b[1]-a[1]); })*10/1000;
+  const V=satViewer({canvas:'mr-c',W:M.W,H:M.H,px:10,dates:M.dates,imgs,sel:'mr-b',slider:'mr-t',dateEl:'mr-d',cmpBtn:'mr-cmp',play:'mr-play',draw:()=>draw(),
+    up:(x,y)=>{ const R=14*V.cv.width/V.cv.getBoundingClientRect().width;
+      if(pts.length>=3 && Math.hypot(x-pts[0][0],y-pts[0][1])<R){ traces.push({i:V.st.i,p:pts,a:area(pts),l:perim(pts)}); pts=[]; }
+      else pts.push([x,y]); draw(); },
+    move:(x,y)=>{ hover=[x,y]; if(pts.length) requestAnimationFrame(draw); }});
+  const {ctx,cv,st}=V;
+  const shapeP=(p,close)=>{ ctx.beginPath(); p.forEach((q,k)=>k?ctx.lineTo(...q):ctx.moveTo(...q)); if(close) ctx.closePath(); };
+  function draw(){ V.base();
+    traces.forEach(t=>{ const on=t.i===st.i; shapeP(t.p,true); ctx.fillStyle=on?'rgba(228,138,76,.28)':'rgba(0,0,0,0)'; ctx.fill(); ctx.setLineDash(on?[]:[10,8]); ctx.lineWidth=on?3:2; ctx.strokeStyle=on?'#ffb07a':'rgba(255,240,225,.75)'; ctx.stroke(); ctx.setLineDash([]);
+      const c=on?d3.polygonCentroid(t.p):[d3.mean(t.p,q=>q[0]),d3.min(t.p,q=>q[1])-16]; ctx.font='700 18px "Spline Sans Mono",monospace'; const s=`${M.dates[t.i].slice(0,4)} · ${f2(t.a)} km²`; const w=ctx.measureText(s).width; ctx.fillStyle=on?'#e48a4c':'rgba(27,21,18,.8)'; ctx.fillRect(c[0]-w/2-6,c[1]-14,w+12,24); ctx.fillStyle=on?'#1b1512':'#e9dccb'; ctx.fillText(s,c[0]-w/2,c[1]+4); });
+    if(pts.length){ shapeP(hover?[...pts,hover]:pts,false); ctx.strokeStyle='#fff'; ctx.lineWidth=2.5; ctx.stroke(); pts.forEach((q,k)=>{ ctx.fillStyle=k?'#fff':'#e48a4c'; ctx.beginPath(); ctx.arc(q[0],q[1],k?4:8,0,2*Math.PI); ctx.fill(); });
+      if(pts.length>=3){ ctx.font='600 16px system-ui'; ctx.fillStyle='#fff'; ctx.fillText('click the orange point to close',pts[0][0]+12,pts[0][1]-12); } }
+    V.scalebar('#e48a4c'); panel(); }
+  const side=d3.select('#mr-side');
+  function panel(){ side.selectAll('*').remove();
+    const a=side.append('div').attr('class','card'); a.append('h3').text('Your traces');
+    if(!traces.length){ a.append('div').text('Click around the edge of the pit (the grey terraced scar on the ridge) to trace it, then click the first point to close the shape. Switch year and trace it again.'); }
+    else { const last=traces.at(-1); a.append('div').attr('class','big num').text(`${f2(last.a)} km²`); a.append('div').text(`${M.dates[last.i].slice(0,4)} trace · perimeter ${f1(last.l)} km`);
+      const byY=d3.rollups(traces,v=>d3.max(v,t=>t.a),t=>t.i).sort((p,q)=>p[0]-q[0]);
+      if(byY.length>1){ const W=300,H=140, svg=a.append('svg').attr('viewBox',`0 0 ${W} ${H}`).style('margin-top','8px');
+        const x=d3.scaleBand().domain(M.dates.map(d=>d.slice(0,4))).range([34,W-4]).padding(.2), y=d3.scaleLinear().domain([0,d3.max(byY,b=>b[1])]).nice().range([H-20,8]);
+        svg.append('g').attr('class','axis').attr('transform','translate(34,0)').call(d3.axisLeft(y).ticks(4).tickSize(-(W-38))).call(g=>g.select('.domain').remove());
+        svg.selectAll('rect').data(byY).join('rect').attr('x',b=>x(M.dates[b[0]].slice(0,4))).attr('width',x.bandwidth()).attr('y',b=>y(b[1])).attr('height',b=>H-20-y(b[1])).attr('fill',b=>b[0]===st.i?'#e48a4c':'#8a6a55');
+        svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-20})`).call(d3.axisBottom(x).tickValues(x.domain().filter((d,k)=>k%2===0)).tickSize(0)).call(g=>g.select('.domain').remove());
+        const f=byY[0], l=byY.at(-1); a.append('div').style('margin-top','4px').text(`Largest trace grew ${f1(l[1]/f[1])}× from ${M.dates[f[0]].slice(0,4)} to ${M.dates[l[0]].slice(0,4)} (km², largest trace per year)`); }
+      const ol=a.append('ol'); traces.forEach((t,k)=>{ const li=ol.append('li'); li.text(`${M.dates[t.i].slice(0,4)}: ${f2(t.a)} km²`); li.append('button').attr('type','button').attr('aria-label','Delete trace').text('×').on('click',()=>{ traces.splice(k,1); draw(); }); }); }
+    const c=side.append('div').attr('class','card'); c.append('h3').text('About the mine');
+    c.append('div').html('Baffinland Iron Mines digs high-grade iron ore from the top of Deposit No. 1 and trucks it about 100 km along the Milne Inlet Tote Road to a port that ships only in the short open-water season. In 2022 the federal government rejected a Phase 2 expansion and its proposed railway after Inuit communities raised concerns about narwhal, caribou and hunting in Eclipse Sound.');
+  }
+  d3.select('#mr-undo').on('click',()=>{ if(pts.length) pts.pop(); else traces.pop(); draw(); });
+  d3.select('#mr-clr').on('click',()=>{ pts=[]; traces=[]; draw(); });
+  draw();
+})();
+
+/* ---------- Reach across the Arctic Ocean ---------- */
+(async()=>{
+  const [A,W]=await Promise.all([J('arctic.json'),J('world.json')]);
+  const rewind=g=>{ if(!g) return g; const ps=g.type==='Polygon'?[g.coordinates]:g.coordinates; ps.forEach(p=>{ if(d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI) p.forEach(r=>r.reverse()); }); return g; };
+  A.eez.forEach(f=>rewind(f.geometry));
+  const col={RU:'#ef4b4b',NATO:'#4c9bff'}, both='#b36bff', none='#2a3550';
+  const eezCol={RU:'#3a1c24',US:'#16284a',CA:'#16284a',DK:'#16284a',NO:'#16284a',IS:'#16284a',FI:'#16284a',SE:'#16284a',GB:'#16284a',OT:'#141c2c'};
+  const TYPES={air:'Air bases',naval:'Naval bases',radar:'Radar, space & missile defence',army:'Army garrisons'};
+  const TYPE1={air:'Air base',naval:'Naval base',radar:'Radar, space or missile defence',army:'Army garrison'};
+  const shape={air:d3.symbolTriangle,naval:d3.symbolSquare,radar:d3.symbolDiamond,army:d3.symbolCircle};
+  let R=1000, view='rings', types=new Set(Object.keys(TYPES)), pick=null;
+  const proj=d3.geoAzimuthalEqualArea().rotate([-40,-90]).clipAngle(36).fitExtent([[6,6],[714,714]],{type:'Sphere'}), P=d3.geoPath(proj);
+  const svg=d3.select('#ar-map');
+  svg.append('path').datum({type:'Sphere'}).attr('d',P).attr('fill','#0f1a2c');
+  svg.append('g').selectAll('path').data(A.eez).join('path').attr('d',P).attr('fill',f=>f.properties.t==='200NM'?eezCol[f.properties.g]:'#3b2f12').attr('stroke','none')
+    .on('pointermove',(e,f)=>showTip(e,`<b>${f.properties.n}</b>${f.properties.t==='200NM'?'':f.properties.t}`)).on('pointerleave',hideTip);
+  svg.append('path').datum(d3.geoGraticule().step([30,10])()).attr('d',P).attr('fill','none').attr('stroke','#22304a').attr('stroke-width',.5);
+  svg.append('g').selectAll('path').data(W.features).join('path').attr('d',P).attr('fill','#2b3448').attr('stroke','#0b1220').attr('stroke-width',.4).style('pointer-events','none');
+  svg.append('path').datum(d3.geoCircle().center([0,90]).radius(90-66.5634)()).attr('d',P).attr('fill','none').attr('stroke','#8797b0').attr('stroke-dasharray','2 4').attr('stroke-width',1).style('pointer-events','none');
+  const bst={'Treaty':['#c3cfe0',null,1],'200 NM':['#6b7d9c','4 3',.9],'Median line':['#c3cfe0','1 2',1],'Joint regime':['#e7b84a',null,1.2],'Unsettled (maritime)':['#ffd166','6 3',1.8],'Unilateral claim (undisputed)':['#9aa8bf','2 2',1]};
+  svg.append('g').selectAll('path').data(A.bnd).join('path').attr('d',P).attr('fill','none').attr('stroke',f=>bst[f.properties.t][0]).attr('stroke-dasharray',f=>bst[f.properties.t][1]).attr('stroke-width',f=>bst[f.properties.t][2]).style('pointer-events','none');
+  const gRing={RU:svg.append('g').attr('opacity',.22),NATO:svg.append('g').attr('opacity',.22)};
+  const gGrid=svg.append('g').style('pointer-events','none');
+  const gPick=svg.append('g').style('pointer-events','none');
+  const gBase=svg.append('g');
+  const gridXY=A.grid.map(g=>proj([g[0],g[1]]));
+  const shown=()=>A.bases.filter(b=>types.has(b.t));
+  const nearest=(p,bl)=>d3.min(bl,b=>km(p,[b.lon,b.lat]));
+  function coverage(){ const S=shown(), ru=S.filter(b=>b.b==='RU'), na=S.filter(b=>b.b==='NATO');
+    return A.grid.map(g=>{ const p=[g[0],g[1]]; const r=ru.length&&nearest(p,ru)<=R, n=na.length&&nearest(p,na)<=R; return r&&n?3:r?1:n?2:0; }); }
+  function draw(){ const S=shown(), cov=coverage(); d3.select('#ar-rv').text(fmt(R)+' km');
+    ['RU','NATO'].forEach(k=>gRing[k].selectAll('path').data(view==='rings'?S.filter(b=>b.b===k):[]).join('path').attr('d',b=>P(d3.geoCircle().center([b.lon,b.lat]).radius(R/6371*180/Math.PI)())).attr('fill',col[k]));
+    gGrid.selectAll('circle').data(view==='grid'?A.grid.map((g,k)=>k):[]).join('circle').attr('cx',k=>gridXY[k][0]).attr('cy',k=>gridXY[k][1]).attr('r',2.6).attr('fill',k=>[none,col.RU,col.NATO,both][cov[k]]).attr('opacity',k=>cov[k]?.85:.6);
+    gPick.selectAll('path').data(pick?[pick]:[]).join('path').attr('d',b=>P(d3.geoCircle().center([b.lon,b.lat]).radius(R/6371*180/Math.PI)())).attr('fill','none').attr('stroke','#fff').attr('stroke-width',2).attr('stroke-dasharray','6 4');
+    gBase.selectAll('path').data(A.bases,b=>b.n).join(en=>en.append('path').attr('class','base').attr('tabindex',0).attr('role','button').attr('aria-label',b=>`${b.n}, ${b.c}`)
+        .on('pointermove',(e,b)=>showTip(e,`<b>${b.n}</b>${b.c} · ${TYPE1[b.t]}`)).on('pointerleave',hideTip)
+        .on('click',(e,b)=>{ pick=pick===b?null:b; draw(); }).on('keydown',(e,b)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick=pick===b?null:b; draw(); } }))
+      .attr('d',b=>d3.symbol(shape[b.t],b===pick?150:70)()).attr('transform',b=>`translate(${proj([b.lon,b.lat])})`)
+      .attr('fill',b=>col[b.b]).attr('stroke',b=>b===pick?'#fff':'#0b1220').attr('stroke-width',b=>b===pick?2:1).attr('opacity',b=>types.has(b.t)?1:.18).style('pointer-events',b=>types.has(b.t)?'auto':'none');
+    panel(cov); }
+  const side=d3.select('#ar-side');
+  function panel(cov){ side.selectAll('*').remove(); const N=cov.length, c=[0,0,0,0]; cov.forEach(v=>c[v]++);
+    const a=side.append('div').attr('class','card'); a.append('h3').text(`Arctic sea within ${fmt(R)} km`);
+    a.append('div').attr('class','big num').html(`<span style="color:${col.RU}">${pct((c[1]+c[3])/N)}</span> <span style="font-size:18px;color:#8797b0">vs</span> <span style="color:${col.NATO}">${pct((c[2]+c[3])/N)}</span>`);
+    a.append('div').text(`of ${fmt(Math.round(N*1600/1e5)/10)} million km² north of the Arctic Circle is within reach of Russian vs NATO sites.`);
+    const bar=a.append('div').attr('class','bar'); [[1,col.RU],[3,both],[2,col.NATO],[0,none]].forEach(([k,cl])=>bar.append('i').style('width',100*c[k]/N+'%').style('background',cl));
+    const key=a.append('div').attr('class','key'); [['Russia only',col.RU,1],['Both',both,3],['NATO only',col.NATO,2],['Neither',none,0]].forEach(([t,cl,k])=>key.append('span').html(`<b style="background:${cl}"></b>${t} ${pct(c[k]/N)}`));
+    const z=side.append('div').attr('class','card'); z.append('h3').text('Each zone, reachable by the other side'); const t=z.append('table');
+    const zones=[['Russia','Russia',2],['Norway','Norway',1],['Denmark','Greenland (Denmark)',1],['Canada','Canada',1],['United States','Alaska (US)',1],['Iceland','Iceland',1],['High seas','High seas',null]];
+    zones.forEach(([k,lab,other])=>{ const idx=A.grid.map((g,i)=>g[2]===k?i:-1).filter(i=>i>=0); if(!idx.length) return; const tr=t.append('tr');
+      if(other==null){ const r=d3.sum(idx,i=>cov[i]===1||cov[i]===3?1:0)/idx.length, n=d3.sum(idx,i=>cov[i]>=2?1:0)/idx.length; tr.append('td').text(lab); tr.append('td').attr('class','n').html(`<span style="color:${col.RU}">${pct(r)}</span> / <span style="color:${col.NATO}">${pct(n)}</span>`); }
+      else { const v=d3.sum(idx,i=>(cov[i]===other||cov[i]===3)?1:0)/idx.length; tr.append('td').text(lab); tr.append('td').attr('class','n').style('color',other===2?col.NATO:col.RU).text(pct(v)); } });
+    z.append('div').style('margin-top','6px').style('font-size','13px').style('color','#8797b0').text('Russia’s zone: share within reach of NATO sites. Other zones: share within reach of Russian sites. High seas: Russia / NATO.');
+    const p=side.append('div').attr('class','card'); p.append('h3').text('Selected site');
+    if(!pick) p.append('div').text('Click a symbol on the map. ▲ air base · ■ naval · ◆ radar, space or missile defence · ● army.');
+    else { const rivals=A.bases.filter(b=>b.b!==pick.b).map(b=>({b,d:km([pick.lon,pick.lat],[b.lon,b.lat])})).sort((x,y)=>x.d-y.d);
+      p.append('div').style('font','800 22px "Sofia Sans Condensed"').style('color',col[pick.b]).text(pick.n); p.append('div').style('color','#8797b0').text(`${pick.c} · ${TYPE1[pick.t]}`);
+      p.append('p').style('margin','6px 0').text(pick.x);
+      const tt=p.append('table'); [['Nearest rival site',`${rivals[0].b.n}, ${fmt(Math.round(rivals[0].d))} km`],['Rival sites within reach',`${rivals.filter(r=>r.d<=R).length} of ${rivals.length}`],['North Pole',fmt(Math.round(km([pick.lon,pick.lat],[0,90])))+' km']]
+        .forEach(([k,v])=>{ const r=tt.append('tr'); r.append('td').text(k); r.append('td').attr('class','n').text(v); }); }
+  }
+  const tb=d3.select('#ar-types').selectAll('button').data(Object.keys(TYPES)).join('button').attr('type','button').attr('aria-pressed',true).text(k=>TYPES[k])
+    .on('click',function(e,k){ types.has(k)?types.delete(k):types.add(k); d3.select(this).attr('aria-pressed',types.has(k)); if(pick&&!types.has(pick.t)) pick=null; draw(); });
+  document.getElementById('ar-r').addEventListener('input',e=>{ R=+e.target.value; draw(); });
+  document.querySelectorAll('#ar-view button').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('#ar-view button').forEach(x=>x.setAttribute('aria-pressed',x===b)); view=b.dataset.v; draw(); }));
+  draw();
 })();
 })();
 </script>
